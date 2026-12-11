@@ -90,7 +90,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, navi
             <img
               src={project.mockups.heroMockup || project.finalDesigns.frontArtwork}
               alt={project.title}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-contain object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#101010] via-transparent to-transparent opacity-60" />
           </div>
