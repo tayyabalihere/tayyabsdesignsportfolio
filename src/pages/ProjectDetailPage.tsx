@@ -86,11 +86,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, navi
             ))}
           </div>
 
-          <div className="relative aspect-[16/9] liquid-glass bg-[#171614] rounded-2xl overflow-hidden border border-[#D1C7BB]/25 shadow-2xl">
+          <div className="relative liquid-glass bg-[#171614] rounded-2xl overflow-hidden border border-[#D1C7BB]/25 shadow-2xl">
             <img
               src={project.mockups.heroMockup || project.finalDesigns.frontArtwork}
               alt={project.title}
-              className="w-full h-full object-contain object-center"
+              className="block w-full h-auto object-contain object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#101010] via-transparent to-transparent opacity-60" />
           </div>
