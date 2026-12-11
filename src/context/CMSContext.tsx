@@ -20,6 +20,7 @@ import {
   initialTestimonials,
   initialSiteSettings,
 } from '../data/initialData';
+import staticContent from '../data/staticContent.json';
 
 interface CMSContextType {
   projects: Project[];
@@ -111,23 +112,34 @@ const DEFAULT_APPAREL_CATEGORIES: ApparelCategory[] = [
 
 const CMSContext = createContext<CMSContextType | undefined>(undefined);
 
+type Content = {
+  projects: Project[];
+  brands: Brand[];
+  categories: Category[];
+  services: Service[];
+  testimonials: Testimonial[];
+  settings: SiteSettings;
+  revision: number;
+};
+
+const STATIC_CONTENT = staticContent as Content;
+
 export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [projects, setProjects] = useState<Project[]>(initialProjects.filter(project => !project.isDraft).map(withOriginalArtwork).map(withoutPreviousGarmentImages));
-  const [brands, setBrands] = useState<Brand[]>(initialBrands);
-  const [categories, setCategories] = useState<Category[]>(initialCategories);
-  const [services, setServices] = useState<Service[]>(initialServices);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
-  const [settings, setSettings] = useState<SiteSettings>(initialSiteSettings);
+  const [projects, setProjects] = useState<Project[]>(STATIC_CONTENT.projects.filter(project => !project.isDraft).map(withOriginalArtwork).map(withoutPreviousGarmentImages));
+  const [brands, setBrands] = useState<Brand[]>(STATIC_CONTENT.brands);
+  const [categories, setCategories] = useState<Category[]>(STATIC_CONTENT.categories);
+  const [services, setServices] = useState<Service[]>(STATIC_CONTENT.services);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(STATIC_CONTENT.testimonials);
+  const [settings, setSettings] = useState<SiteSettings>(STATIC_CONTENT.settings);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [contentReady, setContentReady] = useState(false);
+  const [contentReady, setContentReady] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [saveError, setSaveError] = useState('');
   const [saveStatus, setSaveStatus] = useState('idle');
   const [apparelCategories, setApparelCategories] = useState<ApparelCategory[]>(DEFAULT_APPAREL_CATEGORIES);
   const [activeBrandId, setActiveBrandId] = useState('brand-1');
   const [collections, setCollections] = useState<CollectionWithStats[]>([]);
-  type Content = { projects: Project[]; brands: Brand[]; categories: Category[]; services: Service[]; testimonials: Testimonial[]; settings: SiteSettings; revision: number };
-  const contentRef = useRef<Content>({ projects: initialProjects, brands: initialBrands, categories: initialCategories, services: initialServices, testimonials: initialTestimonials, settings: initialSiteSettings, revision: 0 });
+  const contentRef = useRef<Content>(STATIC_CONTENT);
   const writeQueue = useRef<Promise<unknown>>(Promise.resolve());
   const writing = useRef(0);
   const applyContent = useCallback((content: Content) => {
@@ -142,22 +154,9 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setLoadError(''); setContentReady(true);
   }, [applyContent]);
   useEffect(() => {
-    let alive = true;
-    const refresh = async () => {
-      if (writing.current) return;
-      try {
-        const response = await fetch('/api/auth/session', { cache: 'no-store' });
-        if (!response.ok) throw new Error('The portfolio server is unavailable. Please retry.');
-        const session = await response.json();
-        if (!alive) return;
-        setIsAdmin(session.authenticated === true);
-        await loadContent(session.authenticated === true);
-      } catch (error) { if (alive) setLoadError(error instanceof Error ? error.message : 'Unable to load the portfolio.'); }
-    };
-    void refresh();
-    window.addEventListener('focus', refresh);
-    return () => { alive = false; window.removeEventListener('focus', refresh); };
-  }, [loadContent]);
+    applyContent(STATIC_CONTENT);
+    setContentReady(true);
+  }, [applyContent]);
   const saveContent = useCallback((change: (content: Content) => Content): Promise<boolean> => {
     writing.current += 1;
     const task = writeQueue.current.then(async () => {
@@ -178,30 +177,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return task;
   }, [applyContent, loadContent]);
 
-  // Fetch Categories from API Server on Mount
-  useEffect(() => {
-    fetch('/api/categories')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setApparelCategories(data);
-        }
-      })
-      .catch((err) => console.log('Using local apparel categories:', err));
-  }, []);
-
   // Fetch All Collections across all brands
   const fetchCollections = useCallback(async () => {
-    try {
-      const response = await fetch(isAdmin ? '/api/collections' : '/api/public/catalog');
-      if (response.ok) {
-        const collectionsData = await response.json();
-        setCollections(Array.isArray(collectionsData) ? collectionsData : []);
-      }
-    } catch (err) {
-      console.warn('API error fetching all collections:', err);
-    }
-  }, [isAdmin]);
+    setCollections([]);
+  }, []);
 
   const fetchCollectionsForBrand = useCallback(async (_brandId: string) => {
     await fetchCollections();

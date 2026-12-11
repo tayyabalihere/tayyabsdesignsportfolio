@@ -126,14 +126,32 @@ export const ProjectBriefForm: React.FC = () => {
     setSubmitting(true);
 
     try {
-      const payload = new FormData();
-      payload.append('brief', JSON.stringify({ ...formData, requestId: requestId.current, website_url_hp: honeypot }));
-      files.forEach(file => payload.append('files', file));
-      const response = await fetch('/api/inquiries', { method: 'POST', body: payload });
-      const result = await response.json();
-      if (!response.ok || !result.saved) throw new Error(result.error || 'Your brief could not be saved. Please retry or contact us directly.');
-      setReceipt(result.id); setSubmittedSuccess(true);
-    } catch (error) { setErrorMsg(error instanceof Error ? error.message : 'Your brief could not be saved. Please retry.'); }
+      const body = [
+        `Full name: ${formData.fullName}`,
+        `Brand: ${formData.brandName}`,
+        `Email: ${formData.email}`,
+        `WhatsApp: ${formData.whatsappNumber}`,
+        `Country: ${formData.country}`,
+        `Timezone: ${formData.timezone}`,
+        `Project type: ${formData.projectType}`,
+        `Clothing category: ${formData.clothingCategory}`,
+        `Services: ${formData.requiredServices.join(', ')}`,
+        `Garment types: ${formData.garmentTypes.join(', ')}`,
+        `Number of designs: ${formData.numberOfDesigns}`,
+        `Budget: ${formData.budgetRange}`,
+        `Timeline: ${formData.deliveryTimeline}`,
+        `Preferred contact: ${formData.preferredContact}`,
+        `Reference links: ${formData.referenceLinks}`,
+        `Attachment names: ${formData.fileUploadNames.join(', ') || 'None'}`,
+        '',
+        'Project description:',
+        formData.projectDescription,
+      ].join('\n');
+      const subject = `Project inquiry from ${formData.brandName}`;
+      window.location.href = `mailto:${settings.emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setReceipt(requestId.current);
+      setSubmittedSuccess(true);
+    } catch (error) { setErrorMsg(error instanceof Error ? error.message : 'Your brief could not be prepared. Please retry.'); }
     finally { setSubmitting(false); }
 
   };
@@ -146,11 +164,11 @@ export const ProjectBriefForm: React.FC = () => {
         </div>
 
         <h3 className="text-2xl md:text-4xl font-editorial-heading font-black text-[#F2EDE4]">
-          Project Brief Received!
+          Project Brief Prepared
         </h3>
 
         <p className="text-sm text-[#D1C7BB]/90 max-w-lg mx-auto leading-relaxed">
-          Thank you, <span className="font-bold text-[#F2EDE4]">{formData.fullName}</span>. Your brief for <span className="font-bold text-[#F2EDE4]">{formData.brandName}</span> has been saved with its attachments. Keep your reference below for follow-up.
+          Thank you, <span className="font-bold text-[#F2EDE4]">{formData.fullName}</span>. Your email app has been opened with your brief for <span className="font-bold text-[#F2EDE4]">{formData.brandName}</span>. Attach the selected files manually before sending.
         </p>
 
         <div className="p-4 bg-[#101010] border border-[#3A332D] rounded text-xs text-[#B6AB9F] max-w-md mx-auto">

@@ -13,7 +13,6 @@ const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(mo
 const AboutPage = lazy(() => import('./pages/AboutPage').then(module => ({ default: module.AboutPage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then(module => ({ default: module.ServicesPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
-const AdminPage = lazy(() => import('./pages/AdminPage').then(module => ({ default: module.AdminPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(module => ({ default: module.NotFoundPage })));
 const AppContent: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>(() => window.location.pathname);
@@ -118,9 +117,6 @@ const AppContent: React.FC = () => {
     }
     if (currentPath === '/contact') {
       return <ContactPage />;
-    }
-    if (currentPath === '/admin') {
-      return <AdminPage navigate={navigate} />;
     }
     return <NotFoundPage navigate={navigate} />;
   };
