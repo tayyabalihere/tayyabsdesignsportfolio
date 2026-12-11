@@ -1,9 +1,8 @@
-import React, { useState, useRef, lazy, Suspense } from 'react';
+import React from 'react';
 import { gmailInquiryUrl } from '../data/contactLinks';
-import { ArrowLeft, CheckCircle, ArrowUpRight, Image, Compass, PenTool, ZoomIn } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ArrowUpRight, Image, Compass, PenTool } from 'lucide-react';
 import { useCMS } from '../context/CMSContext';
 import { ProjectCard } from '../components/common/ProjectCard';
-const GarmentViewer3D = lazy(() => import('../components/common/GarmentViewer3D').then(module => ({ default: module.GarmentViewer3D })));
 import { Badge } from '../components/common/Badge';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -16,13 +15,6 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, navi
   const { getProjectBySlug, projects, settings } = useCMS();
   const project = getProjectBySlug(slug);
 
-  const [activeArtworkTab, setActiveArtworkTab] = useState<'front' | 'back'>('front');
-  const [show3D, setShow3D] = useState(false);
-
-  // Magnifier Zoom Lens state
-  const [zoomPos, setZoomPos] = useState({ x: 0, y: 0, show: false });
-  const artworkRef = useRef<HTMLDivElement>(null);
-
   if (!project) {
     return <NotFoundPage navigate={navigate} message={`Project "${slug}" was not found.`} />;
   }
@@ -30,23 +22,6 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, navi
   const relatedProjects = projects
     .filter((p) => p.id !== project.id && (p.category === project.category || p.brandId === project.brandId))
     .slice(0, 3);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!artworkRef.current) return;
-    const { left, top, width, height } = artworkRef.current.getBoundingClientRect();
-    const x = ((e.clientX - left) / width) * 100;
-    const y = ((e.clientY - top) / height) * 100;
-    setZoomPos({ x, y, show: true });
-  };
-
-  const handleMouseLeave = () => {
-    setZoomPos((prev) => ({ ...prev, show: false }));
-  };
-
-  const currentArtwork =
-    activeArtworkTab === 'back' && project.finalDesigns.backArtwork
-      ? project.finalDesigns.backArtwork
-      : project.finalDesigns.frontArtwork;
 
   return (
     <div className="portfolio-page pt-28 pb-24 bg-[#101010] min-h-screen">
@@ -226,112 +201,6 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, navi
           </div>
         </div>
 
-        {/* 3D INTERACTIVE GARMENT INSPECTION VIEWER */}
-        <div className="space-y-6 border-b border-[#D1C7BB]/15 pb-16">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-xs uppercase tracking-[0.3em] font-bold text-[#A99E92] block mb-1">
-                3D Interactive Showroom
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-editorial-heading font-black text-[#F2EDE4]">
-                Garment & Print Inspection
-              </h2>
-            </div>
-          </div>
-          {show3D ? <Suspense fallback={<p className="p-8 text-center" role="status">Loading 3D preview…</p>}><GarmentViewer3D project={project} /></Suspense> : <div className="p-10 text-center"><p className="mb-5 text-white/60">Explore the garment in an interactive 3D preview.</p><button className="studio-pill" onClick={() => setShow3D(true)}>Open 3D preview</button></div>}
-        </div>
-
-        {/* FINAL DESIGNS SHOWCASE WITH INTERACTIVE MAGNIFIER LENS */}
-        <div className="space-y-8 border-b border-[#D1C7BB]/15 pb-16">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="text-xs uppercase tracking-[0.3em] font-bold text-[#A99E92] block mb-1">
-                05 // Vector Artwork Assets
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-editorial-heading font-black text-[#F2EDE4] flex flex-wrap items-center gap-3">
-                Final Artwork & Graphics
-                <span className="text-xs font-mono font-normal text-[#D1C7BB] bg-[#201C18] px-2.5 py-1 rounded border border-[#D1C7BB]/20 flex items-center gap-1">
-                  <ZoomIn className="w-3.5 h-3.5" /> Hover to Magnify Print Details
-                </span>
-              </h2>
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                onClick={() => setActiveArtworkTab('front')}
-                className={`px-4 py-2 text-xs uppercase font-bold rounded transition-colors ${
-                  activeArtworkTab === 'front'
-                    ? 'bg-[#D96A3B] text-[#101010]'
-                    : 'liquid-glass bg-[#171614] text-[#A99E92] border border-[#D1C7BB]/15'
-                }`}
-              >
-                Front Artwork
-              </button>
-              {project.finalDesigns.backArtwork && (
-                <button
-                  onClick={() => setActiveArtworkTab('back')}
-                  className={`px-4 py-2 text-xs uppercase font-bold rounded transition-colors ${
-                    activeArtworkTab === 'back'
-                      ? 'bg-[#D96A3B] text-[#101010]'
-                      : 'liquid-glass bg-[#171614] text-[#A99E92] border border-[#D1C7BB]/15'
-                  }`}
-                >
-                  Back Artwork
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Interactive Magnifier Canvas Area */}
-          <div
-            ref={artworkRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="relative liquid-glass bg-[#171614] border border-[#D1C7BB]/25 p-4 md:p-8 rounded-2xl overflow-hidden cursor-crosshair group"
-          >
-            <img
-              src={currentArtwork}
-              alt={`${project.title} final artwork`}
-              className="w-full max-h-[700px] object-contain mx-auto rounded"
-            />
-
-            {/* Magnifier Zoom Lens */}
-            {zoomPos.show && (
-              <div
-                className="absolute w-44 h-44 rounded-full border-2 border-[#F2EDE4] shadow-[0_0_30px_rgba(255,255,255,0.4)] pointer-events-none z-30 overflow-hidden bg-[#101010]"
-                style={{
-                  left: `calc(${zoomPos.x}% - 88px)`,
-                  top: `calc(${zoomPos.y}% - 88px)`,
-                }}
-              >
-                <div
-                  className="w-full h-full bg-no-repeat rounded-full"
-                  style={{
-                    backgroundImage: `url(${currentArtwork})`,
-                    backgroundSize: '250%',
-                    backgroundPosition: `${zoomPos.x}% ${zoomPos.y}%`,
-                  }}
-                />
-              </div>
-            )}
-          </div>
-
-          {project.finalDesigns.closeups.length > 0 && (
-            <div className="space-y-4">
-              <span className="text-xs uppercase tracking-widest font-bold text-[#A99E92] block">
-                Close-up Design Details
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {project.finalDesigns.closeups.map((img, idx) => (
-                  <div key={idx} className="liquid-glass bg-[#171614] border border-[#D1C7BB]/15 rounded overflow-hidden p-2">
-                    <img src={img} alt="Closeup detail" className="w-full aspect-[4/3] object-cover rounded" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
         {/* MOCKUPS AND APPLICATIONS */}
         <div className="space-y-8 border-b border-[#D1C7BB]/15 pb-16">
           <div className="flex items-center gap-3">
@@ -347,7 +216,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, navi
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="liquid-glass bg-[#171614] border border-[#D1C7BB]/20 p-3 rounded">
-              <img src={project.mockups.frontMockup} alt="Front mockup" className="w-full aspect-[4/5] object-cover rounded" />
+              <img
+                src={project.mockups.heroMockup || project.finalDesigns.frontArtwork}
+                alt={`${project.title} actual design`}
+                className="w-full aspect-[4/5] object-contain bg-[#101010] rounded"
+              />
               <span className="block text-center text-[10px] font-bold uppercase tracking-wider text-[#A99E92] mt-2">
                 Front View Presentation
               </span>
