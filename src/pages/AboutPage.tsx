@@ -1,11 +1,13 @@
 import React from 'react';
 import { ArrowUpRight, ShieldCheck, Cpu } from 'lucide-react';
+import { useCMS } from '../context/CMSContext';
 
 interface AboutPageProps {
   navigate: (path: string) => void;
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
+  const { brands } = useCMS();
   const workspaceMockup = '/portrait/tayyab-hero.webp';
 
   const skillsList = [
@@ -39,7 +41,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#201C18] border border-[#D1C7BB]/20 text-[#D1C7BB] text-[10px] font-bold uppercase tracking-widest rounded">
-              <ShieldCheck className="w-4 h-4" /> 50+ Global Brand Collaborations
+              <ShieldCheck className="w-4 h-4" /> {brands.length} Brands in the Portfolio
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-editorial-heading font-black text-[#F2EDE4]">

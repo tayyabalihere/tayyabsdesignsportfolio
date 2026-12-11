@@ -78,6 +78,7 @@ export interface Project {
   clientFeedback?: ClientFeedback;
   verifiedResults?: VerifiedResults;
   isFeatured: boolean;
+  featuredInHero?: boolean;
   isDraft: boolean;
   createdAt: string;
 }
@@ -137,6 +138,7 @@ export interface Testimonial {
 }
 
 export interface SiteSettings {
+  siteUrl?: string;
   instagramUrl?: string;
   tiktokUrl?: string;
   pinterestUrl?: string;

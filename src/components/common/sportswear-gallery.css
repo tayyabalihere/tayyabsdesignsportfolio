@@ -1,0 +1,9 @@
+.sportswear-design{display:block;width:clamp(220px,20vw,320px);height:clamp(220px,20vw,320px);overflow:hidden;border-radius:12px;background:#e9e9e7;border:1px solid #ffffff24}
+.sportswear-gallery .sportswear-design img{display:block;width:100%;height:100%;object-fit:contain;transform:none}
+.sportswear-design{cursor:zoom-in}
+
+.sportswear-gallery .sportswear-design:hover img{transform:none}
+.sportswear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sportswear-grid .sportswear-design{width:100%;height:auto;aspect-ratio:1}
+@media(max-width:600px){.sportswear-design{width:230px;height:230px}.sportswear-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.sportswear-gallery .sportswear-design img{transition:none}}

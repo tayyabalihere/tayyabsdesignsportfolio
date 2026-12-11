@@ -58,7 +58,7 @@ export const ContactPage: React.FC = () => {
           </a>
 
           <a
-            href={settings.consultationLink}
+            href={settings.consultationLink || gmailInquiryUrl(settings.emailAddress)}
             target="_blank"
             rel="noopener noreferrer"
             className="liquid-glass bg-[#171614] border border-[#D1C7BB]/20 hover:border-[#D1C7BB] p-6 rounded-2xl transition-all space-y-3 group"
@@ -67,10 +67,10 @@ export const ContactPage: React.FC = () => {
               <Calendar className="w-6 h-6 text-[#D1C7BB]" />
               <ArrowUpRight className="w-4 h-4 text-[#A99E92] group-hover:text-[#F2EDE4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
-            <h3 className="font-bold text-[#F2EDE4] text-base">Book 1-on-1 Consultation</h3>
-            <p className="text-xs text-[#A99E92]">Schedule a video strategy call for full drops.</p>
+            <h3 className="font-bold text-[#F2EDE4] text-base">{settings.consultationLink ? 'Book 1-on-1 Consultation' : 'Request a Consultation'}</h3>
+            <p className="text-xs text-[#A99E92]">{settings.consultationLink ? 'Schedule a video strategy call for full drops.' : 'Email your availability to arrange a project discussion.'}</p>
             <span className="block text-xs font-mono font-bold text-[#D1C7BB] pt-2">
-              Reserve Time Slot →
+              {settings.consultationLink ? 'Reserve Time Slot' : 'Send Consultation Request'}
             </span>
           </a>
         </div>

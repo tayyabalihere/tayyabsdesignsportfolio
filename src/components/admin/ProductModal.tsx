@@ -6,7 +6,7 @@ import type { ApparelCategory, ApparelProduct } from '../../types';
 interface ProductModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (productData: Omit<ApparelProduct, 'id'> | Partial<ApparelProduct>) => void;
+  onSave: (productData: Omit<ApparelProduct, 'id'> | Partial<ApparelProduct>) => Promise<boolean>;
   initialProduct?: ApparelProduct | null;
   collectionId: string;
   categories: ApparelCategory[];
@@ -91,13 +91,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !categoryId || images.length === 0) return;
 
     const finalSlug = slug.trim() || title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-    onSave({
+    const saved = await onSave({
       collection_id: collectionId,
       category_id: categoryId,
       title: title.trim(),
@@ -107,7 +107,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       image_url: images[0],
       is_published: isPublished,
     });
-    onClose();
+    if (saved) onClose();
   };
 
   return (

@@ -68,7 +68,7 @@ export const ProjectEditorModal: React.FC<ProjectEditorModalProps> = ({
     };
   });
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title) return;
 
@@ -128,9 +128,9 @@ export const ProjectEditorModal: React.FC<ProjectEditorModalProps> = ({
     } as Project;
 
     if (projectToEdit) {
-      updateProject(projectToEdit.id, fullData);
+      if (!await updateProject(projectToEdit.id, fullData)) return;
     } else {
-      addProject(fullData);
+      if (!await addProject(fullData)) return;
     }
 
     onClose();

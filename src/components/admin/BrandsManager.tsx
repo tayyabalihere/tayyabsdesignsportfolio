@@ -96,7 +96,7 @@ export const BrandsManager: React.FC = () => {
     }));
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name) return;
 
@@ -118,12 +118,12 @@ export const BrandsManager: React.FC = () => {
     };
 
     if (editingBrand) {
-      updateBrand(editingBrand.id, brandPayload);
+      if (!await updateBrand(editingBrand.id, brandPayload)) return;
     } else {
-      addBrand({
+      if (!await addBrand({
         ...brandPayload,
         verified: true,
-      });
+      })) return;
     }
 
     setShowModal(false);

@@ -75,7 +75,7 @@ function loadDatabase() {
       }
       return parsed;
     } catch (e) {
-      console.error('Error reading database file, resetting to default:', e);
+      throw new Error('The inventory database could not be read. Restore a valid backup before restarting.', { cause: e });
     }
   }
   fs.writeFileSync(dbFile, JSON.stringify(defaultState, null, 2));
@@ -85,11 +85,9 @@ function loadDatabase() {
 const dataStore = loadDatabase();
 
 function saveDatabase() {
-  try {
-    fs.writeFileSync(dbFile, JSON.stringify(dataStore, null, 2));
-  } catch (e) {
-    console.error('Error saving database to file:', e);
-  }
+  const temporary = dbFile + '.tmp';
+  fs.writeFileSync(temporary, JSON.stringify(dataStore, null, 2));
+  fs.renameSync(temporary, dbFile);
 }
 
 // Database helper implementing standard API interface

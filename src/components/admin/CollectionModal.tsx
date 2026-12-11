@@ -6,7 +6,7 @@ import type { CollectionWithStats } from '../../types';
 interface CollectionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (collectionData: { name: string; slug: string; description: string; banner_image: string; is_active: boolean }) => void;
+  onSave: (collectionData: { name: string; slug: string; description: string; banner_image: string; is_active: boolean }) => Promise<boolean>;
   initialCollection?: CollectionWithStats | null;
   brandName?: string;
 }
@@ -49,7 +49,7 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
 
@@ -58,14 +58,14 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
       'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=1200';
     const finalSlug = slug.trim() || name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-    onSave({
+    const saved = await onSave({
       name: name.trim(),
       slug: finalSlug,
       description: description.trim(),
       banner_image: banner,
       is_active: isActive,
     });
-    onClose();
+    if (saved) onClose();
   };
 
   return (

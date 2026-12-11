@@ -1,10 +1,12 @@
 import express from 'express';
-import cors from 'cors';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { db } from './db.js';
+import { installPlatform, fileKind } from './platform.js';
+import { installSeo } from './seo.js';
+import { compressResponses } from './compression.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,8 +15,15 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Enable CORS & JSON Parsing
-app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+app.use(compressResponses);
+app.use((_req, res, next) => {
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin' });
+  res.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
+  next();
+});
+const defaults = JSON.parse(fs.readFileSync(path.join(__dirname, 'portfolio-defaults.json'), 'utf8'));
+const platform = installPlatform(app, { root: path.join(__dirname, '..'), defaults, db });
 
 // Ensure upload directory exists in public/uploads
 const uploadsDir = path.join(__dirname, '..', 'public', 'uploads');
@@ -23,7 +32,7 @@ if (!fs.existsSync(uploadsDir)) {
 }
 
 // Serve public uploads statically
-app.use('/uploads', express.static(uploadsDir));
+app.use('/uploads', express.static(uploadsDir, { setHeaders: res => { res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox"); } }));
 
 // Multer Storage Configuration
 const storage = multer.diskStorage({
@@ -31,7 +40,7 @@ const storage = multer.diskStorage({
     cb(null, uploadsDir);
   },
   filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname) || '.jpg';
+    const ext = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp' }[file.mimetype];
     const uniqueName = `img_${Date.now()}_${Math.round(Math.random() * 1e9)}${ext}`;
     cb(null, uniqueName);
   },
@@ -39,9 +48,9 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+  limits: { fileSize: 10 * 1024 * 1024, files: 10 },
   fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) {
+    if (['image/png', 'image/jpeg', 'image/webp'].includes(file.mimetype)) {
       cb(null, true);
     } else {
       cb(new Error('Only image files are allowed!'), false);
@@ -58,6 +67,10 @@ app.post('/api/upload', upload.any(), (req, res) => {
     const files = req.files;
     if (!files || files.length === 0) {
       return res.status(400).json({ error: 'No files were uploaded.' });
+    }
+    if (files.some(file => fileKind(fs.readFileSync(file.path))?.[1] !== file.mimetype)) {
+      files.forEach(file => fs.unlinkSync(file.path));
+      return res.status(400).json({ error: 'Use valid PNG, JPEG or WebP images.' });
     }
 
     const uploadedFiles = files.map((file) => ({
@@ -451,7 +464,23 @@ app.delete('/api/products/:id', (req, res) => {
   });
 });
 
-// Start Express Server
-app.listen(PORT, () => {
+const dist = installSeo(app, { root: path.join(__dirname, '..'), getContent: platform.getContent });
+app.get('/assets/:asset', (req, res, next) => {
+  if (!/^[\w.-]+\.(js|css)$/.test(req.params.asset)) return next();
+  const accepted = (req.get('Accept-Encoding') || '').split(',').map(value => value.trim());
+  const encoding = accepted.includes('br') ? 'br' : accepted.includes('gzip') ? 'gzip' : '';
+  const file = path.join(dist, 'assets', req.params.asset + (encoding === 'gzip' ? '.gz' : '.br'));
+  if (!encoding || !fs.existsSync(file)) return next();
+  res.vary('Accept-Encoding').set('Content-Encoding', encoding).type(req.params.asset.endsWith('.js') ? 'application/javascript' : 'text/css').sendFile(file);
+});
+app.use(express.static(dist, { index: false }));
+app.use((req, res) => res.status(404).json({ error: 'Not found.' }));
+app.use((error, _req, res, _next) => {
+  console.error('Request failed:', error.code || error.name);
+  res.status(error instanceof multer.MulterError ? 400 : 500).json({ error: error instanceof multer.MulterError ? 'Upload too large or too many files.' : 'The request could not be completed. Please retry.' });
+});
+
+export { app };
+if (process.env.NODE_ENV !== 'test') app.listen(PORT, process.env.HOST || '127.0.0.1', () => {
   console.log(`Backend API Server running on port ${PORT}`);
 });

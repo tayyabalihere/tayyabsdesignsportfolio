@@ -146,3 +146,50 @@
  .reference-nav-center,.reference-availability,.reference-menu,.service-title{transition:none}
  .reference-nav.is-scroll-hidden:not(:focus-within):not(:hover) :is(.reference-nav-center,.reference-availability,.reference-menu){opacity:1;visibility:visible;pointer-events:auto}
 }
+
+/* Keep task text readable without changing the reference's large display typography. */
+.portfolio-page p,.portfolio-page li,.portfolio-page input,.portfolio-page select,.portfolio-page textarea{font-size:max(14px,1em)}
+.portfolio-page form label,.portfolio-page form button,.portfolio-page dl{font-size:14px;line-height:1.5}
+.portfolio-page input,.portfolio-page select,.portfolio-page textarea{min-height:44px}
+.portfolio-page input[type=checkbox],.portfolio-page input[type=radio]{min-height:0;width:18px;height:18px}
+.portfolio-page label:focus-within{outline:2px solid #43b6ff;outline-offset:4px}
+.reference-footer .footer-label{font-size:12px}.reference-footer-base{font-size:12px}
+.service-description p,.reference-stats p{font-size:14px}
+@media(max-width:767px){.portrait-intro>p{font-size:14px}.portrait-actions button{font-size:12px;min-height:44px}.reference-availability small{font-size:9px}}
+
+.portfolio-page input[type=file]:focus-visible + label{outline:2px solid #43b6ff;outline-offset:5px}
+
+
+.reference-project[data-design-preview]:hover .reference-project-image img,.reference-project[data-design-preview]:focus-visible .reference-project-image img{transform:none}
+
+.reference-service-row h3 { min-width: 0; }
+.service-preview-toggle { display: none; }
+
+@media (max-width: 767px), (any-pointer: coarse) {
+  .reference-service-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .service-preview-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff30;
+    border-radius: 999px;
+    color: inherit;
+  }
+  .service-preview-toggle[aria-expanded="true"] {
+    border-color: var(--reference-blue);
+    color: var(--reference-blue);
+  }
+  .service-preview-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+}
+
+@media (hover: none) {
+  .reference-service-panel .service-marquee:hover:not(.marquee-idle):not(:focus-within) > .motion-marquee-track {
+    animation-play-state: running;
+  }
+}

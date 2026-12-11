@@ -1350,6 +1350,17 @@ export const initialServices: Service[] = [
     deliverables: ['Sublimation Print Files', 'Panel Pattern Outlines', 'Vector Emblem Kit'],
   },
   {
+    id: "srv-collection-development",
+    title: "Collection Development",
+    slug: "collection-development",
+    iconName: "Compass",
+    shortDescription: "Creative direction, garment lineups, and coordinated artwork for apparel collections.",
+    fullDescription: "Develop a capsule or seasonal range around a shared concept. The process defines the garment lineup, color palette, and graphic direction, then maps artwork across each piece and presents the range together in mockups.",
+    whatIsIncluded: ["Creative direction and moodboard", "Garment lineup and colorways", "Coordinated artwork and placement", "Collection mockup review"],
+    suitableFor: "Fashion labels planning a launch, capsule drop, or seasonal collection",
+    deliverables: ["Collection Moodboard", "Garment Lineup and Colorways", "Artwork Placement Guide", "Collection Mockups"],
+  },
+  {
     id: 'srv-4',
     title: 'Production Tech Packs',
     slug: 'production-tech-packs',
@@ -1398,7 +1409,7 @@ export const initialSiteSettings: SiteSettings = {
   whatsappNumber: '+92 337 2993445',
   whatsappMessage: 'Hello Tayyabs.Designs, I saw your portfolio and would like to start a clothing project.',
   emailAddress: 'alitayyabhere@gmail.com',
-  consultationLink: 'https://calendly.com',
+  consultationLink: '',
   heroSlogan: 'Designing Identity Into Every Thread.',
   heroIntro: 'Tayyabs.Designs is an independent clothing design portfolio built through collaborations with more than 50 fashion brands.',
 };

@@ -118,5 +118,609 @@
   "/uploads/truck-art-tee.png": {
     "small": "/optimized/truck-art-tee-small.webp",
     "large": "/optimized/truck-art-tee-large.webp"
+  },
+  "/uploads/new-portfolio/raahi-mountain-large.webp": {
+    "large": "/uploads/new-portfolio/raahi-mountain-large.webp",
+    "small": "/uploads/new-portfolio/raahi-mountain-small.webp"
+  },
+  "/uploads/new-portfolio/raahi-marsh-large.webp": {
+    "large": "/uploads/new-portfolio/raahi-marsh-large.webp",
+    "small": "/uploads/new-portfolio/raahi-marsh-small.webp"
+  },
+  "/uploads/new-portfolio/pure-american-eagle-large.webp": {
+    "large": "/uploads/new-portfolio/pure-american-eagle-large.webp",
+    "small": "/uploads/new-portfolio/pure-american-eagle-small.webp"
+  },
+  "/uploads/new-portfolio/elfa-cosmic-large.webp": {
+    "large": "/uploads/new-portfolio/elfa-cosmic-large.webp",
+    "small": "/uploads/new-portfolio/elfa-cosmic-small.webp"
+  },
+  "/uploads/new-portfolio/elzari-spiderman-large.webp": {
+    "large": "/uploads/new-portfolio/elzari-spiderman-large.webp",
+    "small": "/uploads/new-portfolio/elzari-spiderman-small.webp"
+  },
+  "/uploads/new-portfolio/evidence-firelight-large.webp": {
+    "large": "/uploads/new-portfolio/evidence-firelight-large.webp",
+    "small": "/uploads/new-portfolio/evidence-firelight-small.webp"
+  },
+  "/uploads/new-portfolio/rashq-newsstand-large.webp": {
+    "small": "/uploads/new-portfolio/rashq-newsstand-small.webp",
+    "large": "/uploads/new-portfolio/rashq-newsstand-large.webp"
+  },
+  "/uploads/new-portfolio/rashq-radio-pakistan-large.webp": {
+    "small": "/uploads/new-portfolio/rashq-radio-pakistan-small.webp",
+    "large": "/uploads/new-portfolio/rashq-radio-pakistan-large.webp"
+  },
+  "/uploads/new-portfolio/rashq-heritage-car-large.webp": {
+    "small": "/uploads/new-portfolio/rashq-heritage-car-small.webp",
+    "large": "/uploads/new-portfolio/rashq-heritage-car-large.webp"
+  },
+  "/uploads/new-portfolio/rebel-la-makan-models-large.webp": {
+    "small": "/uploads/new-portfolio/rebel-la-makan-models-small.webp",
+    "large": "/uploads/new-portfolio/rebel-la-makan-models-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-virsa-e-sindh-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-virsa-e-sindh-small.webp",
+    "large": "/uploads/new-portfolio/arooj-virsa-e-sindh-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-mayur-heritage-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-mayur-heritage-small.webp",
+    "large": "/uploads/new-portfolio/arooj-mayur-heritage-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-ghazal-e-taash-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-ghazal-e-taash-small.webp",
+    "large": "/uploads/new-portfolio/arooj-ghazal-e-taash-large.webp"
+  },
+  "/uploads/new-portfolio/riwayat-heritage-hoodie-large.webp": {
+    "large": "/uploads/new-portfolio/riwayat-heritage-hoodie-large.webp",
+    "small": "/uploads/new-portfolio/riwayat-heritage-hoodie-small.webp"
+  },
+  "/uploads/new-portfolio/sardari-ornamental-hoodie-large.webp": {
+    "large": "/uploads/new-portfolio/sardari-ornamental-hoodie-large.webp",
+    "small": "/uploads/new-portfolio/sardari-ornamental-hoodie-small.webp"
+  },
+  "/uploads/new-portfolio/sakura-motocross-tee-large.webp": {
+    "large": "/uploads/new-portfolio/sakura-motocross-tee-large.webp",
+    "small": "/uploads/new-portfolio/sakura-motocross-tee-small.webp"
+  },
+  "/uploads/new-portfolio/arooj-ajrak-jacket-front-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-ajrak-jacket-front-small.webp",
+    "large": "/uploads/new-portfolio/arooj-ajrak-jacket-front-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-ajrak-jacket-back-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-ajrak-jacket-back-small.webp",
+    "large": "/uploads/new-portfolio/arooj-ajrak-jacket-back-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-ajrak-pants-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-ajrak-pants-small.webp",
+    "large": "/uploads/new-portfolio/arooj-ajrak-pants-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-pakistan-sweatshirt-large.webp": {
+    "large": "/uploads/new-portfolio/arooj-pakistan-sweatshirt-large.webp",
+    "small": "/uploads/new-portfolio/arooj-pakistan-sweatshirt-small.webp"
+  },
+  "/uploads/new-portfolio/khud-heritage-gateway-large.webp": {
+    "small": "/uploads/new-portfolio/khud-heritage-gateway-small.webp",
+    "large": "/uploads/new-portfolio/khud-heritage-gateway-large.webp"
+  },
+  "/uploads/new-portfolio/khud-forest-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/khud-forest-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/khud-forest-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/stray-pets-tavern-large.webp": {
+    "small": "/uploads/new-portfolio/stray-pets-tavern-small.webp",
+    "large": "/uploads/new-portfolio/stray-pets-tavern-large.webp"
+  },
+  "/uploads/new-portfolio/rogue-city-jersey-large.webp": {
+    "small": "/uploads/new-portfolio/rogue-city-jersey-small.webp",
+    "large": "/uploads/new-portfolio/rogue-city-jersey-large.webp"
+  },
+  "/uploads/new-portfolio/soch-desert-cultural-collection-large.webp": {
+    "small": "/uploads/new-portfolio/soch-desert-cultural-collection-small.webp",
+    "large": "/uploads/new-portfolio/soch-desert-cultural-collection-large.webp"
+  },
+  "/uploads/new-portfolio/loosefit-sunflower-tee-large.webp": {
+    "small": "/uploads/new-portfolio/loosefit-sunflower-tee-small.webp",
+    "large": "/uploads/new-portfolio/loosefit-sunflower-tee-large.webp"
+  },
+  "/uploads/new-portfolio/spider-hoodie-front-large.webp": {
+    "small": "/uploads/new-portfolio/spider-hoodie-front-small.webp",
+    "large": "/uploads/new-portfolio/spider-hoodie-front-large.webp"
+  },
+  "/uploads/new-portfolio/spider-hoodie-back-large.webp": {
+    "small": "/uploads/new-portfolio/spider-hoodie-back-small.webp",
+    "large": "/uploads/new-portfolio/spider-hoodie-back-large.webp"
+  },
+  "/uploads/new-portfolio/elfaspace-laplaces-demon-large.webp": {
+    "small": "/uploads/new-portfolio/elfaspace-laplaces-demon-small.webp",
+    "large": "/uploads/new-portfolio/elfaspace-laplaces-demon-large.webp"
+  },
+  "/uploads/new-portfolio/elfaspace-subject-zero-large.webp": {
+    "small": "/uploads/new-portfolio/elfaspace-subject-zero-small.webp",
+    "large": "/uploads/new-portfolio/elfaspace-subject-zero-large.webp"
+  },
+  "/uploads/new-portfolio/elfaspace-graphic-vests-large.webp": {
+    "small": "/uploads/new-portfolio/elfaspace-graphic-vests-small.webp",
+    "large": "/uploads/new-portfolio/elfaspace-graphic-vests-large.webp"
+  },
+  "/uploads/new-portfolio/elfaspace-silent-visit-large.webp": {
+    "small": "/uploads/new-portfolio/elfaspace-silent-visit-small.webp",
+    "large": "/uploads/new-portfolio/elfaspace-silent-visit-large.webp"
+  },
+  "/uploads/new-portfolio/nextuf-mountain-shirt-front-large.webp": {
+    "small": "/uploads/new-portfolio/nextuf-mountain-shirt-front-small.webp",
+    "large": "/uploads/new-portfolio/nextuf-mountain-shirt-front-large.webp"
+  },
+  "/uploads/new-portfolio/nextuf-mountain-shirt-back-large.webp": {
+    "small": "/uploads/new-portfolio/nextuf-mountain-shirt-back-small.webp",
+    "large": "/uploads/new-portfolio/nextuf-mountain-shirt-back-large.webp"
+  },
+  "/uploads/new-portfolio/ilam-starfield-set-large.webp": {
+    "small": "/uploads/new-portfolio/ilam-starfield-set-small.webp",
+    "large": "/uploads/new-portfolio/ilam-starfield-set-large.webp"
+  },
+  "/uploads/new-portfolio/tayyab-gothic-skull-front-large.webp": {
+    "small": "/uploads/new-portfolio/tayyab-gothic-skull-front-small.webp",
+    "large": "/uploads/new-portfolio/tayyab-gothic-skull-front-large.webp"
+  },
+  "/uploads/new-portfolio/tayyab-gothic-skull-back-large.webp": {
+    "small": "/uploads/new-portfolio/tayyab-gothic-skull-back-small.webp",
+    "large": "/uploads/new-portfolio/tayyab-gothic-skull-back-large.webp"
+  },
+  "/uploads/new-portfolio/zyrix-graphic-tees-large.webp": {
+    "small": "/uploads/new-portfolio/zyrix-graphic-tees-small.webp",
+    "large": "/uploads/new-portfolio/zyrix-graphic-tees-large.webp"
+  },
+  "/uploads/new-portfolio/pink-blossom-shirt-large.webp": {
+    "small": "/uploads/new-portfolio/pink-blossom-shirt-small.webp",
+    "large": "/uploads/new-portfolio/pink-blossom-shirt-large.webp"
+  },
+  "/uploads/new-portfolio/bonco-vogue-rickshaw-tees-large.webp": {
+    "small": "/uploads/new-portfolio/bonco-vogue-rickshaw-tees-small.webp",
+    "large": "/uploads/new-portfolio/bonco-vogue-rickshaw-tees-large.webp"
+  },
+  "/uploads/new-portfolio/sindh-clay-pot-tees-large.webp": {
+    "small": "/uploads/new-portfolio/sindh-clay-pot-tees-small.webp",
+    "large": "/uploads/new-portfolio/sindh-clay-pot-tees-large.webp"
+  },
+  "/uploads/new-portfolio/japak-break-the-silence-large.webp": {
+    "small": "/uploads/new-portfolio/japak-break-the-silence-small.webp",
+    "large": "/uploads/new-portfolio/japak-break-the-silence-large.webp"
+  },
+  "/uploads/new-portfolio/japak-bazaar-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/japak-bazaar-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/japak-bazaar-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/sardari-baku-legacy-sweatshirt-large.webp": {
+    "small": "/uploads/new-portfolio/sardari-baku-legacy-sweatshirt-small.webp",
+    "large": "/uploads/new-portfolio/sardari-baku-legacy-sweatshirt-large.webp"
+  },
+  "/uploads/new-portfolio/olive-heritage-print-shirt-large.webp": {
+    "small": "/uploads/new-portfolio/olive-heritage-print-shirt-small.webp",
+    "large": "/uploads/new-portfolio/olive-heritage-print-shirt-large.webp"
+  },
+  "/uploads/new-portfolio/wishes-concert-hoodie-large.webp": {
+    "small": "/uploads/new-portfolio/wishes-concert-hoodie-small.webp",
+    "large": "/uploads/new-portfolio/wishes-concert-hoodie-large.webp"
+  },
+  "/uploads/new-portfolio/sakura-twin-blue-polos-large.webp": {
+    "small": "/uploads/new-portfolio/sakura-twin-blue-polos-small.webp",
+    "large": "/uploads/new-portfolio/sakura-twin-blue-polos-large.webp"
+  },
+  "/uploads/new-portfolio/three-headed-dragon-hoodie-large.webp": {
+    "small": "/uploads/new-portfolio/three-headed-dragon-hoodie-small.webp",
+    "large": "/uploads/new-portfolio/three-headed-dragon-hoodie-large.webp"
+  },
+  "/uploads/new-portfolio/palestine-bomber-ivory-front-large.webp": {
+    "small": "/uploads/new-portfolio/palestine-bomber-ivory-front-small.webp",
+    "large": "/uploads/new-portfolio/palestine-bomber-ivory-front-large.webp"
+  },
+  "/uploads/new-portfolio/palestine-bomber-ivory-back-large.webp": {
+    "small": "/uploads/new-portfolio/palestine-bomber-ivory-back-small.webp",
+    "large": "/uploads/new-portfolio/palestine-bomber-ivory-back-large.webp"
+  },
+  "/uploads/new-portfolio/palestine-bomber-charcoal-front-large.webp": {
+    "small": "/uploads/new-portfolio/palestine-bomber-charcoal-front-small.webp",
+    "large": "/uploads/new-portfolio/palestine-bomber-charcoal-front-large.webp"
+  },
+  "/uploads/new-portfolio/palestine-bomber-charcoal-back-large.webp": {
+    "small": "/uploads/new-portfolio/palestine-bomber-charcoal-back-small.webp",
+    "large": "/uploads/new-portfolio/palestine-bomber-charcoal-back-large.webp"
+  },
+  "/uploads/new-portfolio/raaz-desert-sweatshirt-front-large.webp": {
+    "small": "/uploads/new-portfolio/raaz-desert-sweatshirt-front-small.webp",
+    "large": "/uploads/new-portfolio/raaz-desert-sweatshirt-front-large.webp"
+  },
+  "/uploads/new-portfolio/raaz-ice-blue-varsity-front-large.webp": {
+    "small": "/uploads/new-portfolio/raaz-ice-blue-varsity-front-small.webp",
+    "large": "/uploads/new-portfolio/raaz-ice-blue-varsity-front-large.webp"
+  },
+  "/uploads/new-portfolio/acid-wash-calligraphy-tee-back-large.webp": {
+    "small": "/uploads/new-portfolio/acid-wash-calligraphy-tee-back-small.webp",
+    "large": "/uploads/new-portfolio/acid-wash-calligraphy-tee-back-large.webp"
+  },
+  "/uploads/new-portfolio/palestine-olive-patchwork-tee-front-large.webp": {
+    "small": "/uploads/new-portfolio/palestine-olive-patchwork-tee-front-small.webp",
+    "large": "/uploads/new-portfolio/palestine-olive-patchwork-tee-front-large.webp"
+  },
+  "/uploads/new-portfolio/palestine-olive-patchwork-tee-back-large.webp": {
+    "small": "/uploads/new-portfolio/palestine-olive-patchwork-tee-back-small.webp",
+    "large": "/uploads/new-portfolio/palestine-olive-patchwork-tee-back-large.webp"
+  },
+  "/uploads/new-portfolio/burgundy-embroidered-jacket-back-large.webp": {
+    "small": "/uploads/new-portfolio/burgundy-embroidered-jacket-back-small.webp",
+    "large": "/uploads/new-portfolio/burgundy-embroidered-jacket-back-large.webp"
+  },
+  "/uploads/new-portfolio/red-urdu-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/red-urdu-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/red-urdu-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/urdu-riverside-tee-front-large.webp": {
+    "small": "/uploads/new-portfolio/urdu-riverside-tee-front-small.webp",
+    "large": "/uploads/new-portfolio/urdu-riverside-tee-front-large.webp"
+  },
+  "/uploads/new-portfolio/urdu-riverside-tee-back-large.webp": {
+    "small": "/uploads/new-portfolio/urdu-riverside-tee-back-small.webp",
+    "large": "/uploads/new-portfolio/urdu-riverside-tee-back-large.webp"
+  },
+  "/uploads/new-portfolio/burgundy-illustration-tee-front-large.webp": {
+    "small": "/uploads/new-portfolio/burgundy-illustration-tee-front-small.webp",
+    "large": "/uploads/new-portfolio/burgundy-illustration-tee-front-large.webp"
+  },
+  "/uploads/new-portfolio/pakistan-postage-stamp-hoodie-back-large.webp": {
+    "small": "/uploads/new-portfolio/pakistan-postage-stamp-hoodie-back-small.webp",
+    "large": "/uploads/new-portfolio/pakistan-postage-stamp-hoodie-back-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-ivory-pakistan-jersey-front-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-ivory-pakistan-jersey-front-small.webp",
+    "large": "/uploads/new-portfolio/arooj-ivory-pakistan-jersey-front-large.webp"
+  },
+  "/uploads/new-portfolio/red-urdu-graphic-tee-suv-large.webp": {
+    "small": "/uploads/new-portfolio/red-urdu-graphic-tee-suv-small.webp",
+    "large": "/uploads/new-portfolio/red-urdu-graphic-tee-suv-large.webp"
+  },
+  "/uploads/new-portfolio/arooj-orange-back-print-tee-large.webp": {
+    "small": "/uploads/new-portfolio/arooj-orange-back-print-tee-small.webp",
+    "large": "/uploads/new-portfolio/arooj-orange-back-print-tee-large.webp"
+  },
+  "/uploads/new-portfolio/naqsh-08-jersey-large.webp": {
+    "small": "/uploads/new-portfolio/naqsh-08-jersey-small.webp",
+    "large": "/uploads/new-portfolio/naqsh-08-jersey-large.webp"
+  },
+  "/uploads/new-portfolio/naqsh-ivory-peacock-tee-large.webp": {
+    "small": "/uploads/new-portfolio/naqsh-ivory-peacock-tee-small.webp",
+    "large": "/uploads/new-portfolio/naqsh-ivory-peacock-tee-large.webp"
+  },
+  "/uploads/new-portfolio/sialkot-clock-tower-tee-large.webp": {
+    "small": "/uploads/new-portfolio/sialkot-clock-tower-tee-small.webp",
+    "large": "/uploads/new-portfolio/sialkot-clock-tower-tee-large.webp"
+  },
+  "/uploads/new-portfolio/truck-art-editorial-front-large.webp": {
+    "small": "/uploads/new-portfolio/truck-art-editorial-front-small.webp",
+    "large": "/uploads/new-portfolio/truck-art-editorial-front-large.webp"
+  },
+  "/uploads/new-portfolio/persian-rug-editorial-back-large.webp": {
+    "small": "/uploads/new-portfolio/persian-rug-editorial-back-small.webp",
+    "large": "/uploads/new-portfolio/persian-rug-editorial-back-large.webp"
+  },
+  "/uploads/new-portfolio/truck-art-editorial-back-large.webp": {
+    "small": "/uploads/new-portfolio/truck-art-editorial-back-small.webp",
+    "large": "/uploads/new-portfolio/truck-art-editorial-back-large.webp"
+  },
+  "/uploads/new-portfolio/naqsh-brown-patchwork-tee-large.webp": {
+    "small": "/uploads/new-portfolio/naqsh-brown-patchwork-tee-small.webp",
+    "large": "/uploads/new-portfolio/naqsh-brown-patchwork-tee-large.webp"
+  },
+  "/uploads/new-portfolio/vintage-ranch-rider-shirt-large.webp": {
+    "small": "/uploads/new-portfolio/vintage-ranch-rider-shirt-small.webp",
+    "large": "/uploads/new-portfolio/vintage-ranch-rider-shirt-large.webp"
+  },
+  "/uploads/new-portfolio/habibi-michigan-hoodie-large.webp": {
+    "small": "/uploads/new-portfolio/habibi-michigan-hoodie-small.webp",
+    "large": "/uploads/new-portfolio/habibi-michigan-hoodie-large.webp"
+  },
+  "/uploads/new-portfolio/racing-garage-jacket-large.webp": {
+    "small": "/uploads/new-portfolio/racing-garage-jacket-small.webp",
+    "large": "/uploads/new-portfolio/racing-garage-jacket-large.webp"
+  },
+  "/uploads/new-portfolio/nonsense-members-only-tees-large.webp": {
+    "small": "/uploads/new-portfolio/nonsense-members-only-tees-small.webp",
+    "large": "/uploads/new-portfolio/nonsense-members-only-tees-large.webp"
+  },
+  "/uploads/new-portfolio/paris-league-and-praising-jerseys-large.webp": {
+    "small": "/uploads/new-portfolio/paris-league-and-praising-jerseys-small.webp",
+    "large": "/uploads/new-portfolio/paris-league-and-praising-jerseys-large.webp"
+  },
+  "/uploads/new-portfolio/teal-tech-tees-large.webp": {
+    "small": "/uploads/new-portfolio/teal-tech-tees-small.webp",
+    "large": "/uploads/new-portfolio/teal-tech-tees-large.webp"
+  },
+  "/uploads/new-portfolio/city-thorn-tee-large.webp": {
+    "small": "/uploads/new-portfolio/city-thorn-tee-small.webp",
+    "large": "/uploads/new-portfolio/city-thorn-tee-large.webp"
+  },
+  "/uploads/new-portfolio/born-from-darkness-tee-large.webp": {
+    "small": "/uploads/new-portfolio/born-from-darkness-tee-small.webp",
+    "large": "/uploads/new-portfolio/born-from-darkness-tee-large.webp"
+  },
+  "/uploads/new-portfolio/mountain-fog-gothic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/mountain-fog-gothic-tee-small.webp",
+    "large": "/uploads/new-portfolio/mountain-fog-gothic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/thornwork-sweatshirt-large.webp": {
+    "small": "/uploads/new-portfolio/thornwork-sweatshirt-small.webp",
+    "large": "/uploads/new-portfolio/thornwork-sweatshirt-large.webp"
+  },
+  "/uploads/new-portfolio/win-the-glory-tee-large.webp": {
+    "small": "/uploads/new-portfolio/win-the-glory-tee-small.webp",
+    "large": "/uploads/new-portfolio/win-the-glory-tee-large.webp"
+  },
+  "/uploads/new-portfolio/deer-world-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/deer-world-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/deer-world-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/creature-and-wing-tees-large.webp": {
+    "small": "/uploads/new-portfolio/creature-and-wing-tees-small.webp",
+    "large": "/uploads/new-portfolio/creature-and-wing-tees-large.webp"
+  },
+  "/uploads/new-portfolio/divine-society-hoodie-large.webp": {
+    "small": "/uploads/new-portfolio/divine-society-hoodie-small.webp",
+    "large": "/uploads/new-portfolio/divine-society-hoodie-large.webp"
+  },
+  "/uploads/new-portfolio/atelier-quarter-zip-large.webp": {
+    "small": "/uploads/new-portfolio/atelier-quarter-zip-small.webp",
+    "large": "/uploads/new-portfolio/atelier-quarter-zip-large.webp"
+  },
+  "/uploads/new-portfolio/spider-man-comic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/spider-man-comic-tee-small.webp",
+    "large": "/uploads/new-portfolio/spider-man-comic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/forest-waterfall-jerseys-large.webp": {
+    "small": "/uploads/new-portfolio/forest-waterfall-jerseys-small.webp",
+    "large": "/uploads/new-portfolio/forest-waterfall-jerseys-large.webp"
+  },
+  "/uploads/new-portfolio/thornback-denim-jacket-large.webp": {
+    "small": "/uploads/new-portfolio/thornback-denim-jacket-small.webp",
+    "large": "/uploads/new-portfolio/thornback-denim-jacket-large.webp"
+  },
+  "/uploads/new-portfolio/the-road-continues-tee-large.webp": {
+    "small": "/uploads/new-portfolio/the-road-continues-tee-small.webp",
+    "large": "/uploads/new-portfolio/the-road-continues-tee-large.webp"
+  },
+  "/uploads/new-portfolio/next-in-sequence-tee-large.webp": {
+    "small": "/uploads/new-portfolio/next-in-sequence-tee-small.webp",
+    "large": "/uploads/new-portfolio/next-in-sequence-tee-large.webp"
+  },
+  "/uploads/new-portfolio/ranch-horse-print-shirt-large.webp": {
+    "small": "/uploads/new-portfolio/ranch-horse-print-shirt-small.webp",
+    "large": "/uploads/new-portfolio/ranch-horse-print-shirt-large.webp"
+  },
+  "/uploads/new-portfolio/oxblood-horse-motif-shirt-large.webp": {
+    "small": "/uploads/new-portfolio/oxblood-horse-motif-shirt-small.webp",
+    "large": "/uploads/new-portfolio/oxblood-horse-motif-shirt-large.webp"
+  },
+  "/uploads/new-portfolio/navy-equestrian-polo-large.webp": {
+    "small": "/uploads/new-portfolio/navy-equestrian-polo-small.webp",
+    "large": "/uploads/new-portfolio/navy-equestrian-polo-large.webp"
+  },
+  "/uploads/new-portfolio/black-piped-set-large.webp": {
+    "small": "/uploads/new-portfolio/black-piped-set-small.webp",
+    "large": "/uploads/new-portfolio/black-piped-set-large.webp"
+  },
+  "/uploads/new-portfolio/cobalt-dragon-sweatshirt-large.webp": {
+    "small": "/uploads/new-portfolio/cobalt-dragon-sweatshirt-small.webp",
+    "large": "/uploads/new-portfolio/cobalt-dragon-sweatshirt-large.webp"
+  },
+  "/uploads/new-portfolio/washed-blue-poolside-tee-large.webp": {
+    "small": "/uploads/new-portfolio/washed-blue-poolside-tee-small.webp",
+    "large": "/uploads/new-portfolio/washed-blue-poolside-tee-large.webp"
+  },
+  "/uploads/new-portfolio/vastah-piped-tee-large.webp": {
+    "small": "/uploads/new-portfolio/vastah-piped-tee-small.webp",
+    "large": "/uploads/new-portfolio/vastah-piped-tee-large.webp"
+  },
+  "/uploads/new-portfolio/vastah-racing-tee-large.webp": {
+    "small": "/uploads/new-portfolio/vastah-racing-tee-small.webp",
+    "large": "/uploads/new-portfolio/vastah-racing-tee-large.webp"
+  },
+  "/uploads/new-portfolio/icy-spotlight-pocket-tee-large.webp": {
+    "small": "/uploads/new-portfolio/icy-spotlight-pocket-tee-small.webp",
+    "large": "/uploads/new-portfolio/icy-spotlight-pocket-tee-large.webp"
+  },
+  "/uploads/new-portfolio/gray-embroidered-polo-large.webp": {
+    "small": "/uploads/new-portfolio/gray-embroidered-polo-small.webp",
+    "large": "/uploads/new-portfolio/gray-embroidered-polo-large.webp"
+  },
+  "/uploads/new-portfolio/charcoal-studded-tee-large.webp": {
+    "small": "/uploads/new-portfolio/charcoal-studded-tee-small.webp",
+    "large": "/uploads/new-portfolio/charcoal-studded-tee-large.webp"
+  },
+  "/uploads/new-portfolio/gothic-patchwork-tee-large.webp": {
+    "small": "/uploads/new-portfolio/gothic-patchwork-tee-small.webp",
+    "large": "/uploads/new-portfolio/gothic-patchwork-tee-large.webp"
+  },
+  "/uploads/new-portfolio/hysteria-club-tees-large.webp": {
+    "small": "/uploads/new-portfolio/hysteria-club-tees-small.webp",
+    "large": "/uploads/new-portfolio/hysteria-club-tees-large.webp"
+  },
+  "/uploads/new-portfolio/trigger-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/trigger-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/trigger-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/court-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/court-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/court-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/polo-club-horse-tee-large.webp": {
+    "small": "/uploads/new-portfolio/polo-club-horse-tee-small.webp",
+    "large": "/uploads/new-portfolio/polo-club-horse-tee-large.webp"
+  },
+  "/uploads/new-portfolio/21-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/21-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/21-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/sunflower-graphic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/sunflower-graphic-tee-small.webp",
+    "large": "/uploads/new-portfolio/sunflower-graphic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/mirage-gold-flame-tee-large.webp": {
+    "small": "/uploads/new-portfolio/mirage-gold-flame-tee-small.webp",
+    "large": "/uploads/new-portfolio/mirage-gold-flame-tee-large.webp"
+  },
+  "/uploads/new-portfolio/beyond-silence-long-sleeve-large.webp": {
+    "small": "/uploads/new-portfolio/beyond-silence-long-sleeve-small.webp",
+    "large": "/uploads/new-portfolio/beyond-silence-long-sleeve-large.webp"
+  },
+  "/uploads/new-portfolio/freedom-or-loneliness-tee-large.webp": {
+    "small": "/uploads/new-portfolio/freedom-or-loneliness-tee-small.webp",
+    "large": "/uploads/new-portfolio/freedom-or-loneliness-tee-large.webp"
+  },
+  "/uploads/new-portfolio/abyssal-beauty-tee-large.webp": {
+    "small": "/uploads/new-portfolio/abyssal-beauty-tee-small.webp",
+    "large": "/uploads/new-portfolio/abyssal-beauty-tee-large.webp"
+  },
+  "/uploads/new-portfolio/the-butterfly-effect-tee-large.webp": {
+    "small": "/uploads/new-portfolio/the-butterfly-effect-tee-small.webp",
+    "large": "/uploads/new-portfolio/the-butterfly-effect-tee-large.webp"
+  },
+  "/uploads/new-portfolio/memory-extraction-tee-large.webp": {
+    "small": "/uploads/new-portfolio/memory-extraction-tee-small.webp",
+    "large": "/uploads/new-portfolio/memory-extraction-tee-large.webp"
+  },
+  "/uploads/new-portfolio/cosmic-clock-tee-large.webp": {
+    "small": "/uploads/new-portfolio/cosmic-clock-tee-small.webp",
+    "large": "/uploads/new-portfolio/cosmic-clock-tee-large.webp"
+  },
+  "/uploads/new-portfolio/orbital-spacecraft-tee-large.webp": {
+    "small": "/uploads/new-portfolio/orbital-spacecraft-tee-small.webp",
+    "large": "/uploads/new-portfolio/orbital-spacecraft-tee-large.webp"
+  },
+  "/uploads/new-portfolio/elfa-skull-vest-large.webp": {
+    "small": "/uploads/new-portfolio/elfa-skull-vest-small.webp",
+    "large": "/uploads/new-portfolio/elfa-skull-vest-large.webp"
+  },
+  "/uploads/new-portfolio/navy-folk-motif-tee-large.webp": {
+    "small": "/uploads/new-portfolio/navy-folk-motif-tee-small.webp",
+    "large": "/uploads/new-portfolio/navy-folk-motif-tee-large.webp"
+  },
+  "/uploads/new-portfolio/teal-floral-patch-jacket-large.webp": {
+    "small": "/uploads/new-portfolio/teal-floral-patch-jacket-small.webp",
+    "large": "/uploads/new-portfolio/teal-floral-patch-jacket-large.webp"
+  },
+  "/uploads/new-portfolio/urdu-tightrope-tee-large.webp": {
+    "small": "/uploads/new-portfolio/urdu-tightrope-tee-small.webp",
+    "large": "/uploads/new-portfolio/urdu-tightrope-tee-large.webp"
+  },
+  "/uploads/new-portfolio/ilam-illustrated-cargo-set-large.webp": {
+    "small": "/uploads/new-portfolio/ilam-illustrated-cargo-set-small.webp",
+    "large": "/uploads/new-portfolio/ilam-illustrated-cargo-set-large.webp"
+  },
+  "/uploads/new-portfolio/ilam-music-motif-tee-large.webp": {
+    "small": "/uploads/new-portfolio/ilam-music-motif-tee-small.webp",
+    "large": "/uploads/new-portfolio/ilam-music-motif-tee-large.webp"
+  },
+  "/uploads/new-portfolio/ivory-panel-sweatshirt-large.webp": {
+    "small": "/uploads/new-portfolio/ivory-panel-sweatshirt-small.webp",
+    "large": "/uploads/new-portfolio/ivory-panel-sweatshirt-large.webp"
+  },
+  "/uploads/new-portfolio/sunset-diamond-motif-tee-large.webp": {
+    "small": "/uploads/new-portfolio/sunset-diamond-motif-tee-small.webp",
+    "large": "/uploads/new-portfolio/sunset-diamond-motif-tee-large.webp"
+  },
+  "/uploads/new-portfolio/mountain-medallion-tee-large.webp": {
+    "small": "/uploads/new-portfolio/mountain-medallion-tee-small.webp",
+    "large": "/uploads/new-portfolio/mountain-medallion-tee-large.webp"
+  },
+  "/uploads/new-portfolio/mountain-medallion-tee-back-large.webp": {
+    "small": "/uploads/new-portfolio/mountain-medallion-tee-back-small.webp",
+    "large": "/uploads/new-portfolio/mountain-medallion-tee-back-large.webp"
+  },
+  "/uploads/new-portfolio/dusty-rose-scenic-tee-large.webp": {
+    "small": "/uploads/new-portfolio/dusty-rose-scenic-tee-small.webp",
+    "large": "/uploads/new-portfolio/dusty-rose-scenic-tee-large.webp"
+  },
+  "/uploads/new-portfolio/1995-scrollwork-tee-large.webp": {
+    "small": "/uploads/new-portfolio/1995-scrollwork-tee-small.webp",
+    "large": "/uploads/new-portfolio/1995-scrollwork-tee-large.webp"
+  },
+  "/uploads/new-portfolio/dusty-rose-scenic-tee-back-large.webp": {
+    "small": "/uploads/new-portfolio/dusty-rose-scenic-tee-back-small.webp",
+    "large": "/uploads/new-portfolio/dusty-rose-scenic-tee-back-large.webp"
+  },
+  "/uploads/new-portfolio/ilam-botanical-patch-tee-large.webp": {
+    "small": "/uploads/new-portfolio/ilam-botanical-patch-tee-small.webp",
+    "large": "/uploads/new-portfolio/ilam-botanical-patch-tee-large.webp"
+  },
+  "/uploads/new-portfolio/ilam-terracotta-border-tee-large.webp": {
+    "small": "/uploads/new-portfolio/ilam-terracotta-border-tee-small.webp",
+    "large": "/uploads/new-portfolio/ilam-terracotta-border-tee-large.webp"
+  },
+  "/uploads/new-portfolio/winity-00-star-jersey-large.webp": {
+    "small": "/uploads/new-portfolio/winity-00-star-jersey-small.webp",
+    "large": "/uploads/new-portfolio/winity-00-star-jersey-large.webp"
+  },
+  "/uploads/new-portfolio/vidar-varsity-22-campaign-large.webp": {
+    "small": "/uploads/new-portfolio/vidar-varsity-22-campaign-small.webp",
+    "large": "/uploads/new-portfolio/vidar-varsity-22-campaign-large.webp"
+  },
+  "/uploads/new-portfolio/shahr-ha-dilwalon-ka-cap-large.webp": {
+    "small": "/uploads/new-portfolio/shahr-ha-dilwalon-ka-cap-small.webp",
+    "large": "/uploads/new-portfolio/shahr-ha-dilwalon-ka-cap-large.webp"
+  },
+  "/uploads/new-portfolio/zama-rave-pakistan-large.webp": {
+    "small": "/uploads/new-portfolio/zama-rave-pakistan-small.webp",
+    "large": "/uploads/new-portfolio/zama-rave-pakistan-large.webp"
+  },
+  "/uploads/new-portfolio/zama-rave-ufc-large.webp": {
+    "small": "/uploads/new-portfolio/zama-rave-ufc-small.webp",
+    "large": "/uploads/new-portfolio/zama-rave-ufc-large.webp"
+  },
+  "/uploads/new-portfolio/evidence-emerald-13-large.webp": {
+    "small": "/uploads/new-portfolio/evidence-emerald-13-small.webp",
+    "large": "/uploads/new-portfolio/evidence-emerald-13-large.webp"
+  },
+  "/uploads/new-portfolio/palestine-still-beautiful-tee-large.webp": {
+    "small": "/uploads/new-portfolio/palestine-still-beautiful-tee-small.webp",
+    "large": "/uploads/new-portfolio/palestine-still-beautiful-tee-large.webp"
+  },
+  "/uploads/new-portfolio/red-and-green-embroidered-tee-large.webp": {
+    "small": "/uploads/new-portfolio/red-and-green-embroidered-tee-small.webp",
+    "large": "/uploads/new-portfolio/red-and-green-embroidered-tee-large.webp"
+  },
+  "/uploads/new-portfolio/olive-motif-embroidered-tee-large.webp": {
+    "small": "/uploads/new-portfolio/olive-motif-embroidered-tee-small.webp",
+    "large": "/uploads/new-portfolio/olive-motif-embroidered-tee-large.webp"
+  },
+  "/uploads/new-portfolio/keffiyeh-side-print-tee-large.webp": {
+    "small": "/uploads/new-portfolio/keffiyeh-side-print-tee-small.webp",
+    "large": "/uploads/new-portfolio/keffiyeh-side-print-tee-large.webp"
+  },
+  "/uploads/new-portfolio/powder-blue-embroidered-shirt-large.webp": {
+    "small": "/uploads/new-portfolio/powder-blue-embroidered-shirt-small.webp",
+    "large": "/uploads/new-portfolio/powder-blue-embroidered-shirt-large.webp"
+  },
+  "/uploads/new-portfolio/peacock-embroidered-tee-large.webp": {
+    "small": "/uploads/new-portfolio/peacock-embroidered-tee-small.webp",
+    "large": "/uploads/new-portfolio/peacock-embroidered-tee-large.webp"
+  },
+  "/uploads/new-portfolio/chocolate-heritage-shirt-large.webp": {
+    "small": "/uploads/new-portfolio/chocolate-heritage-shirt-small.webp",
+    "large": "/uploads/new-portfolio/chocolate-heritage-shirt-large.webp"
+  },
+  "/uploads/new-portfolio/khana-badosh-calligraphy-tee-large.webp": {
+    "small": "/uploads/new-portfolio/khana-badosh-calligraphy-tee-small.webp",
+    "large": "/uploads/new-portfolio/khana-badosh-calligraphy-tee-large.webp"
+  },
+  "/uploads/new-portfolio/peace-patch-tee-large.webp": {
+    "small": "/uploads/new-portfolio/peace-patch-tee-small.webp",
+    "large": "/uploads/new-portfolio/peace-patch-tee-large.webp"
+  },
+  "/uploads/new-portfolio/urban-legacy-skyline-tee-large.webp": {
+    "small": "/uploads/new-portfolio/urban-legacy-skyline-tee-small.webp",
+    "large": "/uploads/new-portfolio/urban-legacy-skyline-tee-large.webp"
+  },
+  "/uploads/new-portfolio/hello-kitty-violet-tee-large.webp": {
+    "small": "/uploads/new-portfolio/hello-kitty-violet-tee-small.webp",
+    "large": "/uploads/new-portfolio/hello-kitty-violet-tee-large.webp"
   }
 }

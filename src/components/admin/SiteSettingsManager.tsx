@@ -3,13 +3,14 @@ import { Save, RotateCcw, CheckCircle } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 
 export const SiteSettingsManager: React.FC = () => {
-  const { settings, updateSettings, resetToDemoData } = useCMS();
+  const { settings, updateSettings, resetToDemoData, importBrowserContent } = useCMS();
   const [formData, setFormData] = useState({ ...settings });
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateSettings(formData);
+    setSavedSuccess(false);
+    if (!await updateSettings(formData)) return;
     setSavedSuccess(true);
     setTimeout(() => setSavedSuccess(false), 2500);
   };
@@ -97,13 +98,18 @@ export const SiteSettingsManager: React.FC = () => {
           />
         </div>
 
+        <div>
+          <label htmlFor="siteUrl" className="block font-bold text-[#F2EDE4] mb-2">Published website URL</label>
+          <input id="siteUrl" type="url" value={formData.siteUrl || ''} onChange={event => setFormData({ ...formData, siteUrl: event.target.value })} placeholder="https://your-domain.com" className="w-full bg-[#101010] border border-[#D1C7BB]/20 p-3 rounded" />
+          <p className="mt-2">Used for canonical URLs and social sharing. Leave blank during local development.</p>
+        </div>
+        <button type="button" className="underline" onClick={async () => { if (confirm('Import the old portfolio edits from this browser? This replaces the current server portfolio content.')) { if (await importBrowserContent()) window.location.reload(); } }}>Import earlier browser edits</button>
         <div className="pt-4 border-t border-[#D1C7BB]/10 flex items-center justify-between">
           <button
             type="button"
-            onClick={() => {
+            onClick={async () => {
               if (confirm('Reset all website projects and settings back to initial demo data?')) {
-                resetToDemoData();
-                setFormData({ ...settings });
+                if (await resetToDemoData()) window.location.reload();
               }
             }}
             className="px-4 py-2 border border-white/20 text-[#F2EDE4] hover:bg-white/10 rounded flex items-center gap-2"

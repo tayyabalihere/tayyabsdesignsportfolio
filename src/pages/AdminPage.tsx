@@ -6,14 +6,15 @@ import { ProjectsManager } from '../components/admin/ProjectsManager';
 import { BrandsManager } from '../components/admin/BrandsManager';
 import { CollectionsManager } from '../components/admin/CollectionsManager';
 import { SiteSettingsManager } from '../components/admin/SiteSettingsManager';
+import { InquiryInbox } from '../components/admin/InquiryInbox';
 
 interface AdminPageProps {
   navigate: (path: string) => void;
 }
 
 export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
-  const { isAdmin, logoutAdmin } = useCMS();
-  const [activeTab, setActiveTab] = useState<'collections' | 'projects' | 'brands' | 'settings'>('collections');
+  const { isAdmin, logoutAdmin, saveStatus, saveError } = useCMS();
+  const [activeTab, setActiveTab] = useState<'briefs' | 'collections' | 'projects' | 'brands' | 'settings'>('briefs');
 
   if (!isAdmin) {
     return (
@@ -62,7 +63,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
         </div>
 
         {/* Dashboard Tabs Bar */}
+        {saveError && <p role="alert" className="p-4 border border-red-300/40 rounded text-red-200">{saveError}</p>}
+        <p role="status" aria-live="polite" className="text-sm text-white/70">{saveStatus === 'saving' ? 'Saving changes to the server…' : saveStatus === 'saved' ? 'Changes saved to the server.' : ''}</p>
         <div className="flex border-b border-[#D1C7BB]/15 gap-4 overflow-x-auto">
+          <button onClick={() => setActiveTab('briefs')} aria-pressed={activeTab === 'briefs'} className="pb-3 text-sm font-bold shrink-0">Project Briefs</button>
           <button
             onClick={() => setActiveTab('collections')}
             className={`pb-3 text-xs uppercase tracking-widest font-bold flex items-center gap-2 transition-all shrink-0 ${
@@ -110,6 +114,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
 
         {/* Tab Content */}
         <div className="pt-4">
+          {activeTab === 'briefs' && <InquiryInbox />}
           {activeTab === 'collections' && <CollectionsManager />}
           {activeTab === 'projects' && <ProjectsManager navigate={navigate} />}
           {activeTab === 'brands' && <BrandsManager />}

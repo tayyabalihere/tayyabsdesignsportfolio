@@ -8,7 +8,7 @@ interface BrandsPageProps {
 }
 
 export const BrandsPage: React.FC<BrandsPageProps> = ({ navigate }) => {
-  const { brands, collections } = useCMS();
+  const { brands, collections, projects } = useCMS();
 
   // Active live drops across all brands
   const activeDropsCount = collections.filter((c) => c.is_active).length;
@@ -39,11 +39,11 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({ navigate }) => {
             </div>
 
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-editorial-heading font-black text-[#F2EDE4] tracking-tight leading-[0.95]">
-              50+ Global Brand Collaborations
+              {brands.length} Brand Collaborations
             </h1>
 
             <p className="text-sm md:text-base text-[#A99E92] leading-relaxed max-w-xl font-light">
-              From independent boutique streetwear labels in Paris and Tokyo to high-volume athletic sportswear teams and cultural diaspora houses across North America, Europe, and Asia.
+              Explore the clothing labels, streetwear brands and apparel collaborations featured in the portfolio.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({ navigate }) => {
                 Collaborations
               </span>
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#F2EDE4]">
-                50+
+                {brands.length}
               </span>
               <span className="text-[10px] text-[#A99E92] block font-light mt-0.5">
                 Global labels
@@ -63,13 +63,13 @@ export const BrandsPage: React.FC<BrandsPageProps> = ({ navigate }) => {
 
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#A99E92] block">
-                Global Footprint
+                Selected Work
               </span>
               <span className="text-2xl lg:text-3xl font-mono font-bold text-[#F2EDE4]">
-                10+
+                {projects.filter(project => !project.isDraft).length}
               </span>
               <span className="text-[10px] text-[#A99E92] block font-light mt-0.5">
-                Fashion capitals
+                Published projects
               </span>
             </div>
 

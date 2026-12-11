@@ -10,10 +10,13 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({ onSuccess }) => 
   const { loginAdmin } = useCMS();
   const [password, setPassword] = useState('');
   const [error, setError] = useState(false);
+  const [pending, setPending] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = loginAdmin(password);
+    setPending(true);
+    const ok = await loginAdmin(password);
+    setPending(false);
     if (ok) {
       setError(false);
       if (onSuccess) onSuccess();
@@ -39,7 +42,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({ onSuccess }) => 
 
       {error && (
         <p className="text-xs text-[#F2EDE4] bg-[#201C18] p-2 border border-[#F2EDE4]/30 rounded">
-          Invalid Admin Password. Try <code className="text-[#D1C7BB]">admin123</code>
+          Unable to sign in. Check your password and server connection, then try again.
         </p>
       )}
 
@@ -48,16 +51,19 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({ onSuccess }) => 
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Enter Passcode (e.g. admin123)"
+          aria-label="Admin password"
+          autoComplete="current-password"
+          placeholder="Enter admin password"
           className="w-full bg-[#101010] border border-[#D1C7BB]/20 focus:border-[#D1C7BB] text-[#F2EDE4] text-sm p-3 rounded text-center focus:outline-none"
           required
         />
 
         <button
           type="submit"
+          disabled={pending}
           className="w-full py-3 bg-[#D1C7BB] text-[#101010] font-bold text-xs uppercase tracking-widest rounded-sm hover:bg-[#F2EDE4] transition-colors flex items-center justify-center gap-2"
         >
-          Access Dashboard <ArrowRight className="w-4 h-4" />
+          {pending ? 'Signing in…' : 'Access Dashboard'} <ArrowRight className="w-4 h-4" />
         </button>
       </form>
     </div>

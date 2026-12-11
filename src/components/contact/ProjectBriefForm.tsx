@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Send, Upload, CheckCircle2, AlertCircle, Loader2, MessageSquare, Calendar } from 'lucide-react';
 import type { ProjectBriefFormData } from '../../types';
+import { gmailInquiryUrl } from '../../data/contactLinks';
 import { useCMS } from '../../context/CMSContext';
 
 export const ProjectBriefForm: React.FC = () => {
@@ -32,6 +33,28 @@ export const ProjectBriefForm: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [receipt, setReceipt] = useState('');
+  const requestId = useRef(crypto.randomUUID());
+  const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+  const previousStep = useRef(step);
+  const handleFiles = (selected: File[]) => {
+    const combined = [...files, ...selected];
+    if (combined.length > 6 || combined.some(file => file.size > 10 * 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp', 'application/pdf'].includes(file.type))) {
+      setErrorMsg('Choose up to 6 PNG, JPG, WebP or PDF files, no larger than 10 MB each.'); return;
+    }
+    setErrorMsg(null); setFiles(combined);
+    setFormData(prev => ({ ...prev, fileUploadNames: combined.map(file => file.name) }));
+  };
+  useEffect(() => {
+    if (errorMsg) formRef.current?.querySelector<HTMLElement>('[role="alert"]')?.focus();
+  }, [errorMsg]);
+  useEffect(() => {
+    if (previousStep.current !== step) formRef.current?.querySelector<HTMLElement>('[data-step-title]')?.focus();
+    previousStep.current = step;
+  }, [step]);
+  useEffect(() => { if (submittedSuccess) successRef.current?.focus(); }, [submittedSuccess]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -49,19 +72,14 @@ export const ProjectBriefForm: React.FC = () => {
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const filesArray = Array.from(e.target.files).map((file) => file.name);
-      setFormData((prev) => ({
-        ...prev,
-        fileUploadNames: [...prev.fileUploadNames, ...filesArray],
-      }));
-    }
+    if (e.target.files) handleFiles(Array.from(e.target.files));
+    e.target.value = '';
   };
 
   const validateStep1 = () => {
     if (!formData.fullName.trim()) return 'Please enter your full name.';
     if (!formData.brandName.trim()) return 'Please enter your brand or company name.';
-    if (!formData.email.trim() || !formData.email.includes('@')) return 'Please enter a valid email address.';
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) return 'Please enter a valid email address.';
     return null;
   };
 
@@ -82,7 +100,7 @@ export const ProjectBriefForm: React.FC = () => {
     setStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
 
@@ -107,36 +125,43 @@ export const ProjectBriefForm: React.FC = () => {
 
     setSubmitting(true);
 
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmittedSuccess(true);
-    }, 1200);
+    try {
+      const payload = new FormData();
+      payload.append('brief', JSON.stringify({ ...formData, requestId: requestId.current, website_url_hp: honeypot }));
+      files.forEach(file => payload.append('files', file));
+      const response = await fetch('/api/inquiries', { method: 'POST', body: payload });
+      const result = await response.json();
+      if (!response.ok || !result.saved) throw new Error(result.error || 'Your brief could not be saved. Please retry or contact us directly.');
+      setReceipt(result.id); setSubmittedSuccess(true);
+    } catch (error) { setErrorMsg(error instanceof Error ? error.message : 'Your brief could not be saved. Please retry.'); }
+    finally { setSubmitting(false); }
+
   };
 
   if (submittedSuccess) {
     return (
-      <div className="bg-[#171614] border border-[#F2EDE4]/40 p-8 md:p-12 rounded-2xl text-center space-y-6 animate-fade-in-slide">
+      <div ref={successRef} tabIndex={-1} role="status" className="bg-[#171614] border border-[#F2EDE4]/40 p-8 md:p-12 rounded-2xl text-center space-y-6 animate-fade-in-slide">
         <div className="w-16 h-16 bg-[#F2EDE4]/10 border border-[#F2EDE4] rounded-full flex items-center justify-center mx-auto text-[#F2EDE4]">
           <CheckCircle2 className="w-8 h-8" />
         </div>
 
         <h3 className="text-2xl md:text-4xl font-editorial-heading font-black text-[#F2EDE4]">
-          Project Brief Confirmed!
+          Project Brief Received!
         </h3>
 
         <p className="text-sm text-[#D1C7BB]/90 max-w-lg mx-auto leading-relaxed">
-          Thank you, <span className="font-bold text-[#F2EDE4]">{formData.fullName}</span>. Your brief for <span className="font-bold text-[#F2EDE4]">{formData.brandName}</span> has been securely logged into our system.
+          Thank you, <span className="font-bold text-[#F2EDE4]">{formData.fullName}</span>. Your brief for <span className="font-bold text-[#F2EDE4]">{formData.brandName}</span> has been saved with its attachments. Keep your reference below for follow-up.
         </p>
 
         <div className="p-4 bg-[#101010] border border-[#3A332D] rounded text-xs text-[#B6AB9F] max-w-md mx-auto">
-          <p className="font-bold text-[#F2EDE4] mb-1">Expected Response Time</p>
+          <p className="font-bold text-[#F2EDE4] mb-1">Brief reference</p><p className="break-all mb-3">{receipt}</p><p className="font-bold text-[#F2EDE4] mb-1">Expected Response Time</p>
           <p>We review every brief and respond within 24 to 48 hours with a customized proposal and timeline.</p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <a
             href={`https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-              `Hi Tayyab! I just submitted a project brief for ${formData.brandName} (${formData.email}). Looking forward to collaborating!`
+              `Hi Tayyab! My brief reference is ${receipt}. I submitted a project brief for ${formData.brandName} (${formData.email}). Looking forward to collaborating!`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -146,12 +171,12 @@ export const ProjectBriefForm: React.FC = () => {
           </a>
 
           <a
-            href={settings.consultationLink}
+            href={settings.consultationLink || gmailInquiryUrl(settings.emailAddress)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-6 py-3.5 bg-[#201C18] border border-[#3A332D] text-[#F2EDE4] font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 hover:border-[#F2EDE4] transition-colors"
           >
-            <Calendar className="w-4 h-4 text-[#F2EDE4]" /> Book Consultation
+            <Calendar className="w-4 h-4 text-[#F2EDE4]" /> {settings.consultationLink ? 'Book Consultation' : 'Request Consultation'}
           </a>
         </div>
       </div>
@@ -159,7 +184,7 @@ export const ProjectBriefForm: React.FC = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-[#171614] border border-[#3A332D] p-6 md:p-10 rounded-2xl space-y-8">
+    <form ref={formRef} onSubmit={handleSubmit} className="bg-[#171614] border border-[#3A332D] p-6 md:p-10 rounded-2xl space-y-8">
       <input
         type="text"
         name="website_url_hp"
@@ -175,7 +200,7 @@ export const ProjectBriefForm: React.FC = () => {
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#B6AB9F]">
             Step {step} of 3
           </span>
-          <h3 className="font-editorial-heading font-bold text-lg text-[#F2EDE4]">
+          <h3 data-step-title tabIndex={-1} className="font-editorial-heading font-bold text-lg text-[#F2EDE4]">
             {step === 1 && '1. Contact & Brand Info'}
             {step === 2 && '2. Scope & Design Services'}
             {step === 3 && '3. Budget, Timeline & Brief Details'}
@@ -193,7 +218,7 @@ export const ProjectBriefForm: React.FC = () => {
       </div>
 
       {errorMsg && (
-        <div className="p-4 bg-[#201C18] border border-[#F2EDE4]/30 rounded text-[#F2EDE4] text-xs flex items-center gap-2">
+        <div role="alert" tabIndex={-1} className="p-4 bg-[#201C18] border border-[#F2EDE4]/30 rounded text-[#F2EDE4] text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 text-[#D1C7BB]" />
           <span>{errorMsg}</span>
         </div>
@@ -203,10 +228,10 @@ export const ProjectBriefForm: React.FC = () => {
         <div className="space-y-6 animate-fade-in-slide">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+              <label htmlFor="brief-fullName" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
                 Full Name *
               </label>
-              <input
+              <input id="brief-fullName"
                 type="text"
                 name="fullName"
                 value={formData.fullName}
@@ -218,10 +243,10 @@ export const ProjectBriefForm: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+              <label htmlFor="brief-brandName" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
                 Brand or Company Name *
               </label>
-              <input
+              <input id="brief-brandName"
                 type="text"
                 name="brandName"
                 value={formData.brandName}
@@ -235,10 +260,10 @@ export const ProjectBriefForm: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+              <label htmlFor="brief-email" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
                 Email Address *
               </label>
-              <input
+              <input id="brief-email"
                 type="email"
                 name="email"
                 value={formData.email}
@@ -250,10 +275,10 @@ export const ProjectBriefForm: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+              <label htmlFor="brief-whatsappNumber" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
                 WhatsApp / Phone Number
               </label>
-              <input
+              <input id="brief-whatsappNumber"
                 type="text"
                 name="whatsappNumber"
                 value={formData.whatsappNumber}
@@ -266,8 +291,8 @@ export const ProjectBriefForm: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">Country</label>
-              <input
+              <label htmlFor="brief-country" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">Country</label>
+              <input id="brief-country"
                 type="text"
                 name="country"
                 value={formData.country}
@@ -278,8 +303,8 @@ export const ProjectBriefForm: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">Time Zone</label>
-              <input
+              <label htmlFor="brief-timezone" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">Time Zone</label>
+              <input id="brief-timezone"
                 type="text"
                 name="timezone"
                 value={formData.timezone}
@@ -296,10 +321,10 @@ export const ProjectBriefForm: React.FC = () => {
         <div className="space-y-6 animate-fade-in-slide">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+              <label htmlFor="brief-projectType" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
                 Project Type
               </label>
-              <select
+              <select id="brief-projectType"
                 name="projectType"
                 value={formData.projectType}
                 onChange={handleInputChange}
@@ -313,10 +338,10 @@ export const ProjectBriefForm: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+              <label htmlFor="brief-clothingCategory" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
                 Primary Clothing Category
               </label>
-              <select
+              <select id="brief-clothingCategory"
                 name="clothingCategory"
                 value={formData.clothingCategory}
                 onChange={handleInputChange}
@@ -333,10 +358,10 @@ export const ProjectBriefForm: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-3 font-bold">
+            <p id="required-services-label" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-3 font-bold">
               Required Design Services (Select All That Apply)
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            </p>
+            <div role="group" aria-labelledby="required-services-label" className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {[
                 'Streetwear Graphic Design',
                 'Cultural & Traditional Apparel',
@@ -404,10 +429,10 @@ export const ProjectBriefForm: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+              <label htmlFor="brief-deliveryTimeline" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
                 Desired Delivery Timeline
               </label>
-              <select
+              <select id="brief-deliveryTimeline"
                 name="deliveryTimeline"
                 value={formData.deliveryTimeline}
                 onChange={handleInputChange}
@@ -421,10 +446,10 @@ export const ProjectBriefForm: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+            <label htmlFor="brief-projectDescription" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
               Project Description & Requirements *
             </label>
-            <textarea
+            <textarea id="brief-projectDescription"
               name="projectDescription"
               value={formData.projectDescription}
               onChange={handleInputChange}
@@ -436,10 +461,10 @@ export const ProjectBriefForm: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">
+            <label htmlFor="brief-referenceLinks" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">
               Reference Links (Pinterest, Instagram, Drive)
             </label>
-            <input
+            <input id="brief-referenceLinks"
               type="text"
               name="referenceLinks"
               value={formData.referenceLinks}
@@ -450,17 +475,19 @@ export const ProjectBriefForm: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">
+            <label htmlFor="file-upload-input" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2">
               Upload Brief Files or Moodboard Assets
             </label>
-            <div className="border-2 border-dashed border-[#3A332D] p-6 rounded text-center bg-[#101010] hover:border-[#F2EDE4]/50 transition-colors">
+            <div onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); handleFiles(Array.from(event.dataTransfer.files)); }} className="border-2 border-dashed border-[#3A332D] p-6 rounded text-center bg-[#101010] hover:border-[#F2EDE4]/50 transition-colors">
               <Upload className="w-6 h-6 text-[#F2EDE4] mx-auto mb-2" />
-              <p className="text-xs text-[#B6AB9F]">Drag & drop moodboard files here, or click to upload</p>
-              <input
+              <p className="text-xs text-[#B6AB9F]">Drag & drop files here, or browse below</p>
+              <p id="brief-file-help" className="text-sm mt-2">Up to 6 files, 10 MB each. PNG, JPG, WebP or PDF.</p><input
                 type="file"
+                accept="image/png,image/jpeg,image/webp,application/pdf"
+                aria-describedby="brief-file-help"
                 multiple
                 onChange={handleFileUpload}
-                className="hidden"
+                className="sr-only"
                 id="file-upload-input"
               />
               <label
@@ -475,7 +502,7 @@ export const ProjectBriefForm: React.FC = () => {
                   <p className="font-bold text-[10px] uppercase">Selected Files:</p>
                   <ul className="list-disc list-inside">
                     {formData.fileUploadNames.map((name, i) => (
-                      <li key={i}>{name}</li>
+                      <li key={i}>{name} <button type="button" className="underline ml-2" aria-label={`Remove ${name}`} onClick={() => { const remaining = files.filter((_, index) => index !== i); setFiles(remaining); setFormData(prev => ({ ...prev, fileUploadNames: remaining.map(file => file.name) })); }}>Remove</button></li>
                     ))}
                   </ul>
                 </div>
@@ -484,10 +511,10 @@ export const ProjectBriefForm: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
+            <p id="preferred-contact-label" className="block text-xs uppercase tracking-wider text-[#D1C7BB] mb-2 font-bold">
               Preferred Follow-Up Contact Method
-            </label>
-            <div className="grid grid-cols-3 gap-3 text-xs">
+            </p>
+            <div role="radiogroup" aria-labelledby="preferred-contact-label" className="grid grid-cols-3 gap-3 text-xs">
               {[
                 { id: 'whatsapp', label: 'WhatsApp' },
                 { id: 'email', label: 'Email' },
@@ -507,7 +534,7 @@ export const ProjectBriefForm: React.FC = () => {
                     value={method.id}
                     checked={formData.preferredContact === method.id}
                     onChange={handleInputChange}
-                    className="hidden"
+                    className="sr-only"
                   />
                   <span>{method.label}</span>
                 </label>
@@ -561,7 +588,7 @@ export const ProjectBriefForm: React.FC = () => {
           >
             {submitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" /> Verifying Brief...
+                <Loader2 className="w-4 h-4 animate-spin" /> Saving Brief…
               </>
             ) : (
               <>

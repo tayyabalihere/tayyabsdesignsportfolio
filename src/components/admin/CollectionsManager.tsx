@@ -68,9 +68,9 @@ export const CollectionsManager: React.FC = () => {
 
   const handleSaveCollection = async (colData: { name: string; slug: string; description: string; banner_image: string; is_active: boolean }) => {
     if (editingCollection) {
-      await updateCollection(editingCollection.id, colData);
+      return await updateCollection(editingCollection.id, colData);
     } else {
-      await addCollection(activeBrandId, colData.name, colData.banner_image, colData.slug, colData.description);
+      return await addCollection(activeBrandId, colData.name, colData.banner_image, colData.slug, colData.description);
     }
   };
 
@@ -88,7 +88,7 @@ export const CollectionsManager: React.FC = () => {
 
   const handleSaveInlineEdit = async (col: CollectionWithStats) => {
     if (inlineName.trim() && inlineName.trim() !== col.name) {
-      await updateCollection(col.id, { name: inlineName.trim() });
+      if (!await updateCollection(col.id, { name: inlineName.trim() })) return;
     }
     setInlineEditId(null);
   };
@@ -110,9 +110,9 @@ export const CollectionsManager: React.FC = () => {
     prodData: Omit<ApparelProduct, 'id'> | Partial<ApparelProduct>
   ) => {
     if (editingProduct) {
-      await updateApparelProduct(editingProduct.id, prodData);
+      return await updateApparelProduct(editingProduct.id, prodData);
     } else {
-      await addApparelProduct(prodData as Omit<ApparelProduct, 'id'>);
+      return await addApparelProduct(prodData as Omit<ApparelProduct, 'id'>);
     }
   };
 

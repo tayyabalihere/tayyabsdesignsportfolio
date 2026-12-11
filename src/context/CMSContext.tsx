@@ -1,5 +1,6 @@
 import { withOriginalArtwork } from '../data/projectArtwork';
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { withoutPreviousGarmentImages } from '../data/removedImages';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import type {
   Project,
   Brand,
@@ -28,36 +29,41 @@ interface CMSContextType {
   testimonials: Testimonial[];
   settings: SiteSettings;
   isAdmin: boolean;
-  loginAdmin: (pass: string) => boolean;
-  logoutAdmin: () => void;
+  loginAdmin: (pass: string) => Promise<boolean>;
+  logoutAdmin: () => Promise<void>;
+  contentReady: boolean;
+  loadError: string;
+  saveError: string;
+  saveStatus: string;
+  importBrowserContent: () => Promise<boolean>;
 
   // Projects CRUD
-  addProject: (project: Omit<Project, 'id' | 'createdAt'>) => Project;
-  updateProject: (id: string, project: Partial<Project>) => void;
-  deleteProject: (id: string) => void;
+  addProject: (project: Omit<Project, 'id' | 'createdAt'>) => Promise<boolean>;
+  updateProject: (id: string, project: Partial<Project>) => Promise<boolean>;
+  deleteProject: (id: string) => Promise<boolean>;
   getProjectBySlug: (slug: string) => Project | undefined;
 
   // Brands CRUD
-  addBrand: (brand: Omit<Brand, 'id'>) => Brand;
-  updateBrand: (id: string, brand: Partial<Brand>) => void;
-  deleteBrand: (id: string) => void;
+  addBrand: (brand: Omit<Brand, 'id'>) => Promise<boolean>;
+  updateBrand: (id: string, brand: Partial<Brand>) => Promise<boolean>;
+  deleteBrand: (id: string) => Promise<boolean>;
   getBrandBySlug: (slug: string) => Brand | undefined;
 
   // Categories CRUD
-  addCategory: (category: Omit<Category, 'id'>) => Category;
-  updateCategory: (id: string, category: Partial<Category>) => void;
-  deleteCategory: (id: string) => void;
+  addCategory: (category: Omit<Category, 'id'>) => Promise<boolean>;
+  updateCategory: (id: string, category: Partial<Category>) => Promise<boolean>;
+  deleteCategory: (id: string) => Promise<boolean>;
 
   // Testimonials CRUD
-  addTestimonial: (testimonial: Omit<Testimonial, 'id'>) => Testimonial;
-  updateTestimonial: (id: string, testimonial: Partial<Testimonial>) => void;
-  deleteTestimonial: (id: string) => void;
+  addTestimonial: (testimonial: Omit<Testimonial, 'id'>) => Promise<boolean>;
+  updateTestimonial: (id: string, testimonial: Partial<Testimonial>) => Promise<boolean>;
+  deleteTestimonial: (id: string) => Promise<boolean>;
 
   // Settings
-  updateSettings: (newSettings: Partial<SiteSettings>) => void;
+  updateSettings: (newSettings: Partial<SiteSettings>) => Promise<boolean>;
 
   // Reset
-  resetToDemoData: () => void;
+  resetToDemoData: () => Promise<boolean>;
 
   // ==========================================================
   // BRAND COLLECTIONS & APPAREL INVENTORY EXTENSIONS
@@ -68,14 +74,14 @@ interface CMSContextType {
   setActiveBrandId: (brandId: string) => void;
   fetchCollections: () => Promise<void>;
   fetchCollectionsForBrand: (brandId: string) => Promise<void>;
-  addCollection: (brandId: string, name: string, bannerImage: string, slug?: string, description?: string) => Promise<void>;
-  updateCollection: (id: string, collectionData: Partial<CollectionWithStats>) => Promise<void>;
-  toggleCollectionActive: (id: string) => Promise<void>;
-  deleteCollection: (id: string) => Promise<void>;
-  addApparelProduct: (productData: Omit<ApparelProduct, 'id'>) => Promise<void>;
-  updateApparelProduct: (id: string, productData: Partial<ApparelProduct>) => Promise<void>;
-  toggleProductPublished: (id: string) => Promise<void>;
-  deleteApparelProduct: (id: string) => Promise<void>;
+  addCollection: (brandId: string, name: string, bannerImage: string, slug?: string, description?: string) => Promise<boolean>;
+  updateCollection: (id: string, collectionData: Partial<CollectionWithStats>) => Promise<boolean>;
+  toggleCollectionActive: (id: string) => Promise<boolean>;
+  deleteCollection: (id: string) => Promise<boolean>;
+  addApparelProduct: (productData: Omit<ApparelProduct, 'id'>) => Promise<boolean>;
+  updateApparelProduct: (id: string, productData: Partial<ApparelProduct>) => Promise<boolean>;
+  toggleProductPublished: (id: string) => Promise<boolean>;
+  deleteApparelProduct: (id: string) => Promise<boolean>;
   addApparelCategory: (name: string) => Promise<ApparelCategory>;
 
   // Public Storefront Dynamic Queries
@@ -106,79 +112,71 @@ const DEFAULT_APPAREL_CATEGORIES: ApparelCategory[] = [
 const CMSContext = createContext<CMSContextType | undefined>(undefined);
 
 export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [projects, setProjects] = useState<Project[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.PROJECTS);
-    return (saved ? JSON.parse(saved) as Project[] : initialProjects).map(withOriginalArtwork);
-  });
-
-  const [brands, setBrands] = useState<Brand[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.BRANDS);
-    return saved ? JSON.parse(saved) : initialBrands;
-  });
-
-  const [categories, setCategories] = useState<Category[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
-    return saved ? JSON.parse(saved) : initialCategories;
-  });
-
-  const [services] = useState<Service[]>(initialServices);
-
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.TESTIMONIALS);
-    return saved ? JSON.parse(saved) : initialTestimonials;
-  });
-
-  const [settings, setSettings] = useState<SiteSettings>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-    const storedSettings: SiteSettings = { ...initialSiteSettings, ...(saved ? JSON.parse(saved) : {}) };
-    // Apply the requested contact update to browsers with existing saved settings.
-    if (localStorage.getItem('tayyabs_whatsapp_revision') !== '923372993445') {
-      return { ...storedSettings, whatsappNumber: initialSiteSettings.whatsappNumber };
-    }
-    return storedSettings;
-  });
-
-  const [isAdmin, setIsAdmin] = useState<boolean>(() => {
-    return localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true';
-  });
-
-  const [apparelCategories, setApparelCategories] = useState<ApparelCategory[]>(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.APPAREL_CATEGORIES);
-    return saved ? JSON.parse(saved) : DEFAULT_APPAREL_CATEGORIES;
-  });
-
-  const [activeBrandId, setActiveBrandId] = useState<string>('brand-1');
+  const [projects, setProjects] = useState<Project[]>(initialProjects.filter(project => !project.isDraft).map(withOriginalArtwork).map(withoutPreviousGarmentImages));
+  const [brands, setBrands] = useState<Brand[]>(initialBrands);
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const [services, setServices] = useState<Service[]>(initialServices);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
+  const [settings, setSettings] = useState<SiteSettings>(initialSiteSettings);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [contentReady, setContentReady] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [saveError, setSaveError] = useState('');
+  const [saveStatus, setSaveStatus] = useState('idle');
+  const [apparelCategories, setApparelCategories] = useState<ApparelCategory[]>(DEFAULT_APPAREL_CATEGORIES);
+  const [activeBrandId, setActiveBrandId] = useState('brand-1');
   const [collections, setCollections] = useState<CollectionWithStats[]>([]);
-
-  // Sync to LocalStorage
+  type Content = { projects: Project[]; brands: Brand[]; categories: Category[]; services: Service[]; testimonials: Testimonial[]; settings: SiteSettings; revision: number };
+  const contentRef = useRef<Content>({ projects: initialProjects, brands: initialBrands, categories: initialCategories, services: initialServices, testimonials: initialTestimonials, settings: initialSiteSettings, revision: 0 });
+  const writeQueue = useRef<Promise<unknown>>(Promise.resolve());
+  const writing = useRef(0);
+  const applyContent = useCallback((content: Content) => {
+    contentRef.current = content;
+    setProjects(content.projects.map(withOriginalArtwork).map(withoutPreviousGarmentImages)); setBrands(content.brands); setCategories(content.categories);
+    setServices(content.services); setTestimonials(content.testimonials); setSettings({ ...initialSiteSettings, ...content.settings });
+  }, []);
+  const loadContent = useCallback(async (admin: boolean) => {
+    const response = await fetch(admin ? '/api/admin/content' : '/api/content', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Portfolio content could not be loaded. Please retry.');
+    applyContent(await response.json());
+    setLoadError(''); setContentReady(true);
+  }, [applyContent]);
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
-  }, [projects]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.BRANDS, JSON.stringify(brands));
-  }, [brands]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
-  }, [categories]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.TESTIMONIALS, JSON.stringify(testimonials));
-  }, [testimonials]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
-    localStorage.setItem('tayyabs_whatsapp_revision', '923372993445');
-  }, [settings]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, isAdmin ? 'true' : 'false');
-  }, [isAdmin]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.APPAREL_CATEGORIES, JSON.stringify(apparelCategories));
-  }, [apparelCategories]);
+    let alive = true;
+    const refresh = async () => {
+      if (writing.current) return;
+      try {
+        const response = await fetch('/api/auth/session', { cache: 'no-store' });
+        if (!response.ok) throw new Error('The portfolio server is unavailable. Please retry.');
+        const session = await response.json();
+        if (!alive) return;
+        setIsAdmin(session.authenticated === true);
+        await loadContent(session.authenticated === true);
+      } catch (error) { if (alive) setLoadError(error instanceof Error ? error.message : 'Unable to load the portfolio.'); }
+    };
+    void refresh();
+    window.addEventListener('focus', refresh);
+    return () => { alive = false; window.removeEventListener('focus', refresh); };
+  }, [loadContent]);
+  const saveContent = useCallback((change: (content: Content) => Content): Promise<boolean> => {
+    writing.current += 1;
+    const task = writeQueue.current.then(async () => {
+      setSaveStatus('saving'); setSaveError('');
+      const next = change(contentRef.current);
+      const response = await fetch('/api/admin/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next) });
+      const result = await response.json();
+      if (!response.ok) {
+        if (response.status === 401) setIsAdmin(false);
+        if (response.status === 409) await loadContent(true);
+        throw new Error(result.error || 'Changes could not be saved.');
+      }
+      applyContent({ ...next, revision: result.revision });
+      setSaveStatus('saved');
+      return true;
+    }).catch(error => { setSaveStatus('error'); setSaveError(error instanceof Error ? error.message : 'Changes could not be saved.'); return false; }).finally(() => { writing.current -= 1; });
+    writeQueue.current = task;
+    return task;
+  }, [applyContent, loadContent]);
 
   // Fetch Categories from API Server on Mount
   useEffect(() => {
@@ -195,7 +193,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Fetch All Collections across all brands
   const fetchCollections = useCallback(async () => {
     try {
-      const response = await fetch('/api/collections');
+      const response = await fetch(isAdmin ? '/api/collections' : '/api/public/catalog');
       if (response.ok) {
         const collectionsData = await response.json();
         setCollections(Array.isArray(collectionsData) ? collectionsData : []);
@@ -203,7 +201,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch (err) {
       console.warn('API error fetching all collections:', err);
     }
-  }, []);
+  }, [isAdmin]);
 
   const fetchCollectionsForBrand = useCallback(async (_brandId: string) => {
     await fetchCollections();
@@ -213,107 +211,44 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     fetchCollections();
   }, [fetchCollections]);
 
-  const loginAdmin = (pass: string) => {
-    if (pass === 'admin123' || pass === 'tayyab2026') {
-      setIsAdmin(true);
-      return true;
-    }
-    return false;
+  const loginAdmin = async (password: string) => {
+    try {
+      const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+      if (!response.ok) return false;
+      await loadContent(true); setIsAdmin(true); return true;
+    } catch { return false; }
+  };
+  const logoutAdmin = async () => {
+    try {
+      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!response.ok) throw new Error('Could not sign out. Please retry.');
+      setIsAdmin(false); await loadContent(false);
+    } catch (error) { setSaveError(error instanceof Error ? error.message : 'Could not sign out.'); }
   };
 
-  const logoutAdmin = () => {
-    setIsAdmin(false);
-  };
-
-  // Projects CRUD
-  const addProject = (projectData: Omit<Project, 'id' | 'createdAt'>): Project => {
-    const id = `proj-${Date.now()}`;
-    const newProject: Project = {
-      ...projectData,
-      id,
-      createdAt: new Date().toISOString().split('T')[0],
+  const addProject = (data: Omit<Project, 'id' | 'createdAt'>) => saveContent(c => ({ ...c, projects: [{ ...data, id: crypto.randomUUID(), createdAt: new Date().toISOString().split('T')[0] }, ...c.projects] }));
+  const updateProject = (id: string, data: Partial<Project>) => saveContent(c => ({ ...c, projects: c.projects.map(p => p.id === id ? { ...p, ...data, id } : p) }));
+  const deleteProject = (id: string) => saveContent(c => ({ ...c, projects: c.projects.filter(p => p.id !== id) }));
+  const getProjectBySlug = (slug: string) => projects.find(p => p.slug === slug && (isAdmin || !p.isDraft));
+  const addBrand = (data: Omit<Brand, 'id'>) => saveContent(c => ({ ...c, brands: [...c.brands, { ...data, id: crypto.randomUUID() }] }));
+  const updateBrand = (id: string, data: Partial<Brand>) => saveContent(c => ({ ...c, brands: c.brands.map(b => b.id === id ? { ...b, ...data, id } : b) }));
+  const deleteBrand = (id: string) => saveContent(c => ({ ...c, brands: c.brands.filter(b => b.id !== id) }));
+  const getBrandBySlug = (slug: string) => brands.find(b => b.slug === slug);
+  const addCategory = (data: Omit<Category, 'id'>) => saveContent(c => ({ ...c, categories: [...c.categories, { ...data, id: crypto.randomUUID() }] }));
+  const updateCategory = (id: string, data: Partial<Category>) => saveContent(c => ({ ...c, categories: c.categories.map(item => item.id === id ? { ...item, ...data, id } : item) }));
+  const deleteCategory = (id: string) => saveContent(c => ({ ...c, categories: c.categories.filter(item => item.id !== id) }));
+  const addTestimonial = (data: Omit<Testimonial, 'id'>) => saveContent(c => ({ ...c, testimonials: [...c.testimonials, { ...data, id: crypto.randomUUID() }] }));
+  const updateTestimonial = (id: string, data: Partial<Testimonial>) => saveContent(c => ({ ...c, testimonials: c.testimonials.map(item => item.id === id ? { ...item, ...data, id } : item) }));
+  const deleteTestimonial = (id: string) => saveContent(c => ({ ...c, testimonials: c.testimonials.filter(item => item.id !== id) }));
+  const updateSettings = (data: Partial<SiteSettings>) => saveContent(c => ({ ...c, settings: { ...c.settings, ...data } }));
+  const resetToDemoData = () => saveContent(c => ({ ...c, projects: initialProjects.map(withOriginalArtwork), brands: initialBrands, categories: initialCategories, services: initialServices, testimonials: initialTestimonials, settings: initialSiteSettings }));
+  const importBrowserContent = () => saveContent(c => {
+    const read = <T,>(key: string, fallback: T): T => {
+      const saved = localStorage.getItem(key); return saved ? JSON.parse(saved) : fallback;
     };
-    setProjects((prev) => [newProject, ...prev]);
-    return newProject;
-  };
-
-  const updateProject = (id: string, updatedFields: Partial<Project>) => {
-    setProjects((prev) => prev.map((p) => (p.id === id ? { ...p, ...updatedFields } : p)));
-  };
-
-  const deleteProject = (id: string) => {
-    setProjects((prev) => prev.filter((p) => p.id !== id));
-  };
-
-  const getProjectBySlug = (slug: string) => {
-    return projects.find((p) => p.slug === slug);
-  };
-
-  // Brands CRUD
-  const addBrand = (brandData: Omit<Brand, 'id'>): Brand => {
-    const id = `brand-${Date.now()}`;
-    const newBrand: Brand = { ...brandData, id };
-    setBrands((prev) => [...prev, newBrand]);
-    return newBrand;
-  };
-
-  const updateBrand = (id: string, updatedFields: Partial<Brand>) => {
-    setBrands((prev) => prev.map((b) => (b.id === id ? { ...b, ...updatedFields } : b)));
-  };
-
-  const deleteBrand = (id: string) => {
-    setBrands((prev) => prev.filter((b) => b.id !== id));
-  };
-
-  const getBrandBySlug = (slug: string) => {
-    return brands.find((b) => b.slug === slug);
-  };
-
-  // Categories CRUD
-  const addCategory = (categoryData: Omit<Category, 'id'>): Category => {
-    const id = `cat-${Date.now()}`;
-    const newCategory: Category = { ...categoryData, id };
-    setCategories((prev) => [...prev, newCategory]);
-    return newCategory;
-  };
-
-  const updateCategory = (id: string, updatedFields: Partial<Category>) => {
-    setCategories((prev) => prev.map((c) => (c.id === id ? { ...c, ...updatedFields } : c)));
-  };
-
-  const deleteCategory = (id: string) => {
-    setCategories((prev) => prev.filter((c) => c.id !== id));
-  };
-
-  // Testimonials CRUD
-  const addTestimonial = (testimonialData: Omit<Testimonial, 'id'>): Testimonial => {
-    const id = `test-${Date.now()}`;
-    const newTestimonial: Testimonial = { ...testimonialData, id };
-    setTestimonials((prev) => [...prev, newTestimonial]);
-    return newTestimonial;
-  };
-
-  const updateTestimonial = (id: string, updatedFields: Partial<Testimonial>) => {
-    setTestimonials((prev) => prev.map((t) => (t.id === id ? { ...t, ...updatedFields } : t)));
-  };
-
-  const deleteTestimonial = (id: string) => {
-    setTestimonials((prev) => prev.filter((t) => t.id !== id));
-  };
-
-  // Settings
-  const updateSettings = (newSettings: Partial<SiteSettings>) => {
-    setSettings((prev) => ({ ...prev, ...newSettings }));
-  };
-
-  const resetToDemoData = () => {
-    setProjects(initialProjects);
-    setBrands(initialBrands);
-    setCategories(initialCategories);
-    setTestimonials(initialTestimonials);
-    setSettings(initialSiteSettings);
-    localStorage.clear();
-  };
+    const legacySettings = read(STORAGE_KEYS.SETTINGS, c.settings);
+    return { ...c, projects: read(STORAGE_KEYS.PROJECTS, c.projects).map(withOriginalArtwork), brands: read(STORAGE_KEYS.BRANDS, c.brands), categories: read(STORAGE_KEYS.CATEGORIES, c.categories), testimonials: read(STORAGE_KEYS.TESTIMONIALS, c.testimonials), settings: { ...legacySettings, consultationLink: legacySettings.consultationLink === 'https://calendly.com' ? '' : legacySettings.consultationLink } };
+  });
 
   // ==========================================================
   // BRAND COLLECTIONS & APPAREL INVENTORY HANDLERS
@@ -326,11 +261,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ brand_id: brandId, name, banner_image: bannerImage, slug, description, is_active: true }),
       });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error adding collection:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
@@ -341,33 +277,36 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(collectionData),
       });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error updating collection:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
   const toggleCollectionActive = async (id: string) => {
     try {
       const response = await fetch(`/api/collections/${id}/toggle-active`, { method: 'PATCH' });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error toggling collection active:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
   const deleteCollection = async (id: string) => {
     try {
       const response = await fetch(`/api/collections/${id}`, { method: 'DELETE' });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error deleting collection:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
@@ -378,11 +317,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...productData, is_published: true }),
       });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error adding product:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
@@ -393,33 +333,36 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(productData),
       });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error updating product:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
   const toggleProductPublished = async (id: string) => {
     try {
       const response = await fetch(`/api/products/${id}/toggle-published`, { method: 'PATCH' });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error toggling product published:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
   const deleteApparelProduct = async (id: string) => {
     try {
       const response = await fetch(`/api/products/${id}`, { method: 'DELETE' });
-      if (response.ok) {
-        await fetchCollections();
-      }
+      if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'The change could not be saved.'); }
+      await fetchCollections();
+      return true;
     } catch (err) {
-      console.error('Error deleting product:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
+      return false;
     }
   };
 
@@ -436,14 +379,9 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return cat;
       }
     } catch (err) {
-      console.error('Error adding apparel category:', err);
+      setSaveError(err instanceof Error ? err.message : 'The change could not be saved.');
     }
-    const fallback: ApparelCategory = {
-      id: `cat-${Date.now()}`,
-      name,
-    };
-    setApparelCategories((prev) => [...prev, fallback]);
-    return fallback;
+    throw new Error('Category could not be saved. Please retry.');
   };
 
   // Public Storefront Query Helpers
@@ -466,6 +404,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         testimonials,
         settings,
         isAdmin,
+        contentReady, loadError, saveError, saveStatus, importBrowserContent,
         loginAdmin,
         logoutAdmin,
         addProject,

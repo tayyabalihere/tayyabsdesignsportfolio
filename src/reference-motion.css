@@ -79,3 +79,41 @@ html{scroll-padding-top:calc(var(--portfolio-nav-height) + 16px)}
 .typing-name-cursor{display:inline-block;width:.035em;height:.8em;margin-left:.06em;background:currentColor;vertical-align:baseline;animation:typing-caret 1s step-end infinite}
 @keyframes typing-caret{0%,100%{opacity:1}50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.typing-name-cursor{display:none}}
+
+@keyframes portfolio-page-enter {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+@keyframes portfolio-section-enter {
+  from { opacity: .35; translate: 0 18px; }
+  to { opacity: 1; translate: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-page-enter {
+    animation: portfolio-page-enter .38s ease-out;
+  }
+
+  .portfolio-page-enter .outline-link {
+    transition: translate .2s ease, color .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+
+  .portfolio-page-enter .outline-link:active {
+    translate: 0 1px;
+  }
+
+  @media (hover: hover) {
+    .portfolio-page-enter .outline-link:hover {
+      translate: 0 -2px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .portfolio-page-enter .portfolio-page section > :is(h2, header) {
+      animation: portfolio-section-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}

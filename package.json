@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "server": "node server/index.js",
-    "build": "tsc -b && vite build",
+    "server": "node --env-file-if-exists=.env server/index.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "build": "tsc -b && vite build && node scripts/compress.mjs",
+    "test": "node --test server/platform.test.js",
+    "seed:export": "node scripts/export-defaults.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

@@ -1,0 +1,7 @@
+.design-hover-preview{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:28px;background:#030608b8;pointer-events:none;animation:design-preview-appear .2s ease-out}
+.design-hover-preview figure{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;max-width:90vw}
+.design-hover-preview img{display:block;width:auto;height:auto;max-width:min(88vw,1100px);max-height:82vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 100px #0009}
+.design-hover-preview figcaption{font:500 13px/1.4 Arial,sans-serif;color:#f4f4ee;text-align:center;letter-spacing:.02em}
+.service-marquee .service-design-preview:hover img,.service-marquee .service-design-preview:focus-visible img{transform:none}
+@keyframes design-preview-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.design-hover-preview{animation:none}}
